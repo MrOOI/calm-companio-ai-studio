@@ -1,0 +1,34 @@
+[Script Info]
+Title: Slardar - Guardian of the Deep
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 1
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: TitleTop,DejaVu Serif,44,&H00A8D4EB,&H00A8D4EB,&HCC040B10,&HAA02070A,1,0,0,0,100,100,2.5,0,1,3,2,8,60,60,180,1
+Style: SubMain,DejaVu Serif,48,&H00EEF4F7,&H00EEF4F7,&HBB030A10,&H9902070A,1,0,0,0,100,100,0.6,0,3,18,0,2,85,85,430,1
+Style: SubHunt,DejaVu Serif,54,&H009BE0FF,&H009BE0FF,&HCC030A10,&HAA02070A,1,0,0,0,100,100,1.2,0,3,20,0,2,85,85,445,1
+Style: RevealTitle,DejaVu Serif,60,&H00A8D4EB,&H00A8D4EB,&HCC030A10,&H00000000,1,0,0,0,100,100,2.2,0,1,4,3,2,60,60,515,1
+Style: RevealSub,DejaVu Sans,30,&H00D4E4EC,&H00D4E4EC,&HCC030A10,&H00000000,1,0,0,0,100,100,3.2,0,1,2,2,2,60,60,445,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.25,0:00:04.80,TitleTop,,0,0,0,,{\fad(250,350)}THE GUARDIAN OF THE DEEP
+Dialogue: 1,0:00:00.35,0:00:04.85,SubMain,,0,0,0,,{\fad(200,250)}Deep beneath the ocean lies a world\Nmost surface-dwellers will never see.
+Dialogue: 1,0:00:05.15,0:00:09.00,SubMain,,0,0,0,,{\fad(200,200)}And guarding it is {\c&H0080D2FF&}SLARDAR{\c} —
+Dialogue: 1,0:00:09.10,0:00:12.85,SubMain,,0,0,0,,{\fad(200,250)}one of the mysterious {\c&H0080D2FF&}DEEP ONES{\c}.
+Dialogue: 1,0:00:13.15,0:00:17.40,SubMain,,0,0,0,,{\fad(200,200)}His people protect vast {\c&H0080D2FF&}SUNKEN CITIES{\c}
+Dialogue: 1,0:00:17.50,0:00:21.85,SubMain,,0,0,0,,{\fad(200,250)}and ancient {\c&H0080D2FF&}TREASURES{\c}\Nburied beneath the deepest seas.
+Dialogue: 1,0:00:22.15,0:00:25.20,SubMain,,0,0,0,,{\fad(200,200)}But the depths are not safe.
+Dialogue: 1,0:00:25.25,0:00:30.85,SubMain,,0,0,0,,{\fad(200,250)}Greedy sorcerers from the surface\Nsend thieves into the darkness\Nto steal what was never theirs.
+Dialogue: 1,0:00:31.15,0:00:35.80,SubMain,,0,0,0,,{\fad(150,150)}And when something escapes\Nthe Sunken Treasury…
+Dialogue: 1,0:00:35.95,0:00:41.80,SubHunt,,0,0,0,,{\fad(120,250)}{\c&H0080D2FF&}SLARDAR{\c} BECOMES THE HUNTER.
+Dialogue: 1,0:00:42.15,0:00:46.30,SubMain,,0,0,0,,{\fad(250,200)}Sometimes, he rises into the world above —
+Dialogue: 1,0:00:46.45,0:00:50.85,SubMain,,0,0,0,,{\fad(200,250)}even though the light itself\Nis painful to him.
+Dialogue: 1,0:00:51.00,0:00:54.30,SubMain,,0,0,0,,{\fad(220,250)}Because beneath the waves, the treasures\Nare not the only secrets being protected.
+Dialogue: 1,0:00:54.65,0:00:56.85,SubHunt,,0,0,0,,{\fad(160,250)}{\c&H0080D2FF&}SLARDAR{\c} IS WATCHING.
+Dialogue: 2,0:00:57.05,0:00:59.65,RevealTitle,,0,0,0,,{\fad(300,500)}SLARDAR
+Dialogue: 2,0:00:57.20,0:00:59.65,RevealSub,,0,0,0,,{\fad(300,500)}GUARDIAN OF THE DEEP  ·  DOTA 2 LORE

@@ -1,0 +1,6 @@
+{
+  "name": "Calm Companion Studio",
+  "description": "Complete YouTube channel brand studio, live channel preview, downloadable PNG brand assets, and full YouTube Studio settings kit for Calm Companion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
