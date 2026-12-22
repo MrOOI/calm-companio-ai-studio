@@ -4,7 +4,7 @@ import { LENGTH } from './config';
 import { buildProfile, fetchHeroes, fetchLore, findHero, hasEnoughLore, orderHeroes } from './heroes';
 import { chooseHook } from './hooks';
 import { makeImages, sceneImage } from './images';
-import { type Job, STATS_FILE, type Stats, channelMemory, createJob, failures, isTemporary, listJobs, readJson, writeJson } from './jobs';
+import { type Job, STATS_FILE, type Stats, channelMemory, createJob, failures, isTemporary, listJobs, lock, readJson, writeJson } from './jobs';
 import { checkVideo, renderVideo } from './render';
 import { writeScript } from './script';
 import type { HeroProfile, Hook, VideoScript } from './types';
@@ -14,7 +14,7 @@ const STEPS = ['hook', 'script', 'voice', 'images', 'render'] as const;
 type Step = (typeof STEPS)[number];
 
 const USAGE = `Usage:
-  npm run make-video                 next hero: fewest videos first, then most played
+  npm run make-video                 next hero without a video, most played first
   npm run make-video juggernaut      one hero, with a new hook each time
   npm run make-video redo images     latest video again, from: ${STEPS.join(', ')}
   npm run make-video redo images sniper 3     only scene 3 of the latest Sniper video
@@ -83,19 +83,24 @@ export async function nextJob(query?: string): Promise<Job> {
   if (!query && unfinished.length) return unfinished[0];
 
   const heroes = await fetchHeroes();
-  const candidates = query ? [findHero(heroes, query)] : orderHeroes(heroes, jobs.map((j) => j.topic));
-  const started = unfinished.find((j) => j.topic.heroId === candidates[0].id);
+  const candidates = query ? [findHero(heroes, query)] : orderHeroes(
+    heroes,
+    jobs.filter((j) => j.status !== 'rejected').map((j) => j.topic),
+    jobs.filter((j) => j.status === 'rejected').map((j) => j.topic)
+  );
+  const started = unfinished.find((j) => j.topic.heroId === candidates[0]?.id);
   if (started) return started;
   for (const hero of candidates) {
     if (hasEnoughLore(await fetchLore(hero.id))) return createJob({ heroId: hero.id, hero: hero.name, slug: hero.slug });
     console.log(`Skipping ${hero.name}: the official story is too short.`);
   }
-  throw new Error('No hero has enough official story for a video.');
+  throw new Error('Every hero with enough official story already has a video.');
 }
 
 function redo(step: Step, query?: string, scene?: string): Job {
   const q = query?.toLowerCase() ?? '';
-  const job = listJobs().filter((j) => j.name.includes(q) || j.topic.hero.toLowerCase().includes(q)).at(-1);
+  const jobs = listJobs();
+  const job = jobs.find((j) => j.name === q) ?? jobs.filter((j) => j.name.includes(q) || j.topic.hero.toLowerCase().includes(q)).at(-1);
   if (!STEPS.includes(step) || !job || (scene && (step !== 'images' || !fs.existsSync(path.join(job.dir, sceneImage(Number(scene) - 1)))))) {
     throw new Error(USAGE);
   }
@@ -116,8 +121,14 @@ function redo(step: Step, query?: string, scene?: string): Job {
 async function main() {
   const args = process.argv.slice(2);
   if (args[0] === 'help') return console.log(USAGE);
-  const job = args[0] === 'redo' ? redo(args[1] as Step, args[2], args[3]) : await nextJob(args.join(' ') || undefined);
-  await makeVideo(job);
+  const unlock = lock();
+  if (!unlock) throw new Error('Another video is being made right now. Try again when it is finished.');
+  try {
+    const job = args[0] === 'redo' ? redo(args[1] as Step, args[2], args[3]) : await nextJob(args.join(' ') || undefined);
+    await makeVideo(job);
+  } finally {
+    unlock();
+  }
 }
 
 if (/make-video\.ts$/.test(process.argv[1] ?? '')) {

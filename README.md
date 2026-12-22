@@ -6,6 +6,25 @@ Claude writes the hook and script from the official biography, ElevenLabs reads 
 
 **Something not working? Run `npm run check`.** It shows what is missing and how to fix it.
 
+## The panel
+
+Double-click **`Open panel.cmd`**, or run `npm run admin`. It opens http://localhost:4100 in your browser. Keep the black window open while you use it.
+
+| Page | What you do there |
+|---|---|
+| Dashboard | Subscribers, views, best videos, what needs your attention |
+| Review | Watch with sound, edit the texts, remake scenes, approve, publish or reject |
+| Schedule | Move, swap, publish now or delete scheduled videos; fill empty days |
+| Videos and stats | Views, likes, comments and views per day of every video |
+| Create | Make the next video or choose a hero, and follow the progress |
+| Settings | Daily job, connections, YouTube sign-in, channel page |
+
+The panel works only on this PC, not from a phone or another computer. The daily job and scheduled videos do not need it to be open.
+
+**Watch time and retention** need one more Google service: enable the *YouTube Analytics API* in the same Google Cloud project, then sign in to YouTube again. The panel shows the link until it is done.
+
+Everything below also works in the terminal.
+
 ## Every day
 
 1. At 10:00 the PC makes up to 3 videos, until 10 days are covered.
@@ -114,7 +133,7 @@ Then run `npm run youtube login`.
 ## Limits
 
 - Cloudflare gives 10,000 free units a day. A video uses about 1,700, or more when scenes are redone.
-- ElevenLabs uses about 430 credits per video.
+- ElevenLabs uses about 200 credits per video.
 - When a limit runs out, the video waits and the next run continues it.
 
 ## Studio web page

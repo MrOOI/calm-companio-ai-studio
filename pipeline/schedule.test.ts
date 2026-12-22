@@ -45,15 +45,17 @@ test('daily run fills the plan but never piles up unreviewed videos', () => {
   assert.equal(videosNeeded([...many(20, 'uploaded', past), ...many(9, 'rejected')], now), 3);
 });
 
-test('heroes: fewest videos first, then most played; names are matched loosely', () => {
+test('heroes: one video each, most played first, rejected ones last; names are matched loosely', () => {
   const heroes: Hero[] = [
     { id: 1, name: 'Anti-Mage', slug: 'antimage', popularity: 5 },
     { id: 2, name: 'Pudge', slug: 'pudge', popularity: 9 },
     { id: 3, name: 'Shadow Fiend', slug: 'nevermore', popularity: 7 },
     { id: 4, name: 'Shadow Shaman', slug: 'shadow_shaman', popularity: 6 },
   ];
-  const used = [{ heroId: 2, hero: 'Pudge', slug: 'pudge', createdAt: '' }];
-  assert.deepEqual(orderHeroes(heroes, used).map((h) => h.id), [3, 4, 1, 2]);
+  const topic = (heroId: number) => ({ heroId, hero: '', slug: '', createdAt: '' });
+  // Pudge was on the channel before the tool existed.
+  assert.deepEqual(orderHeroes(heroes, []).map((h) => h.id), [3, 4, 1]);
+  assert.deepEqual(orderHeroes(heroes, [topic(4)], [topic(3)]).map((h) => h.id), [1, 3]);
   assert.equal(findHero(heroes, 'antimage').id, 1);
   assert.equal(findHero(heroes, 'shadow fiend').id, 3);
   assert.throws(() => findHero(heroes, 'shadow'), /Which one/);

@@ -16,6 +16,19 @@ export function nextSlot(taken: string[], now = Date.now()): string {
   return slot.toISOString();
 }
 
+/** Moves scheduled videos forward so that no day in between is empty. Never moves one to a later day. */
+export function closeGaps(scheduled: Array<{ name: string; publishAt: string }>, now = Date.now()): Array<{ name: string; publishAt: string }> {
+  const taken: string[] = [];
+  return [...scheduled]
+    .sort((a, b) => Date.parse(a.publishAt) - Date.parse(b.publishAt))
+    .flatMap(({ name, publishAt }) => {
+      const free = nextSlot(taken, now);
+      const best = Date.parse(free) < Date.parse(publishAt) ? free : publishAt;
+      taken.push(best);
+      return best === publishAt ? [] : [{ name, publishAt: best }];
+    });
+}
+
 function openVideo(file: string) {
   const [command, args] =
     process.platform === 'win32' ? ['rundll32', ['url.dll,FileProtocolHandler', file]]

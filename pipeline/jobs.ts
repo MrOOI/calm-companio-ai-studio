@@ -79,3 +79,22 @@ export function channelMemory(jobs: Job[], stats: Stats, now = Date.now()): Chan
       .slice(-10),
   };
 }
+
+/** Only one run at a time. Returns the unlock function, or null when another run is active. */
+export function lock(): (() => void) | null {
+  const file = path.join(VIDEOS_DIR, 'daily.lock');
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      fs.writeFileSync(file, String(process.pid), { flag: 'wx' });
+      return () => fs.rmSync(file, { force: true });
+    } catch {
+      try {
+        process.kill(Number(fs.readFileSync(file, 'utf8')), 0);
+        return null;
+      } catch {
+        fs.rmSync(file, { force: true }); // Left by a run that was cut off.
+      }
+    }
+  }
+  return null;
+}

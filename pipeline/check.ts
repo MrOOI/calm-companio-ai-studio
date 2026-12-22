@@ -106,17 +106,24 @@ const checks: Record<string, { fix: string; run: () => Promise<Result | string> 
   },
 };
 
-const results = await Promise.all(
-  Object.entries(checks).map(async ([name, { fix, run }]) => {
-    try {
-      const r = await run();
-      return typeof r === 'string' ? { name, ok: true, text: r, fix } : { name, fix, ...r };
-    } catch (err) {
-      return { name, ok: false, text: err instanceof Error ? err.message : String(err), fix };
-    }
-  })
-);
-for (const r of results) console.log(`${r.ok ? '✓' : '✗'} ${r.name.padEnd(15)} ${r.text}${r.ok ? '' : `\n    → ${r.fix}`}`);
-const bad = results.filter((r) => !r.ok).length;
-console.log(bad ? `\n${bad} thing(s) to fix.` : '\nReady.');
-process.exitCode = bad ? 1 : 0;
+export type CheckResult = { name: string; ok: boolean; text: string; fix: string };
+
+export const runChecks = (): Promise<CheckResult[]> =>
+  Promise.all(
+    Object.entries(checks).map(async ([name, { fix, run }]) => {
+      try {
+        const r = await run();
+        return typeof r === 'string' ? { name, ok: true, text: r, fix } : { name, ok: r.ok, text: r.text, fix: r.fix ?? fix };
+      } catch (err) {
+        return { name, ok: false, text: err instanceof Error ? err.message : String(err), fix };
+      }
+    })
+  );
+
+if (/check\.ts$/.test(process.argv[1] ?? '')) {
+  const results = await runChecks();
+  for (const r of results) console.log(`${r.ok ? '✓' : '✗'} ${r.name.padEnd(15)} ${r.text}${r.ok ? '' : `\n    → ${r.fix}`}`);
+  const bad = results.filter((r) => !r.ok).length;
+  console.log(bad ? `\n${bad} thing(s) to fix.` : '\nReady.');
+  process.exitCode = bad ? 1 : 0;
+}

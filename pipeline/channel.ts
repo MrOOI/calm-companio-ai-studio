@@ -135,46 +135,42 @@ function show({ field, before, after }: Change['lines'][number]) {
   }
 }
 
-async function main() {
+export interface Preview { title: string; changes: Change[]; banner: boolean; current: Current; accessToken: string; canApply: boolean }
+
+export async function previewChannel(): Promise<Preview> {
   const { accessToken, channel, scopes } = await connect();
   const current = await fetchCurrent(accessToken);
   if (current.channel.id !== channel.id) throw new Error('The sign-in belongs to another channel. Run: npm run youtube login');
-  const changes = buildChanges(current, CHANNEL_PLAN);
+  return {
+    title: channel.title,
+    changes: buildChanges(current, CHANNEL_PLAN),
+    banner: !fs.existsSync(BANNER_STATE) || JSON.parse(fs.readFileSync(BANNER_STATE, 'utf8')).hash !== bannerFile().hash,
+    current,
+    accessToken,
+    canApply: scopes.includes(MANAGE_SCOPE),
+  };
+}
 
-  const banner = fs.readFileSync(path.join(ROOT, CHANNEL_PLAN.banner));
-  const bannerHash = crypto.createHash('sha256').update(banner).digest('hex');
-  const newBanner = !fs.existsSync(BANNER_STATE) || JSON.parse(fs.readFileSync(BANNER_STATE, 'utf8')).hash !== bannerHash;
-  if (!changes.length && !newBanner) return console.log(`${channel.title} already matches the plan.`);
+function bannerFile() {
+  const data = fs.readFileSync(path.join(ROOT, CHANNEL_PLAN.banner));
+  return { data, hash: crypto.createHash('sha256').update(data).digest('hex') };
+}
 
-  console.log(`Changes for ${channel.title}   (- now, + new)`);
-  for (const change of changes) {
-    console.log(`\n${change.label}`);
-    change.lines.forEach(show);
-  }
-  if (newBanner) console.log(`\nBanner\n    + ${CHANNEL_PLAN.banner}`);
-
-  if (!scopes.includes(MANAGE_SCOPE)) {
-    return console.log('\nNothing was changed. To apply this, allow the tool to manage the channel: npm run youtube login\nThen run: npm run channel');
-  }
-  if (!process.stdin.isTTY) return console.log('\nNothing was changed. Run this yourself in a terminal to approve it.');
-  const prompt = readline.createInterface({ input: process.stdin, output: process.stdout });
-  const answer = await prompt.question('\nApply all of this to the live channel? Type yes: ');
-  prompt.close();
-  if (answer.trim().toLowerCase() !== 'yes') return console.log('Nothing was changed.');
-
+/** Saves the old settings, applies an approved preview and returns true when YouTube confirms all of it. */
+export async function applyChannel({ changes, banner, current, accessToken }: Preview, log: (line: string) => void = console.log): Promise<boolean> {
   const backup = path.join(VIDEOS_DIR, `channel-backup-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
   fs.mkdirSync(VIDEOS_DIR, { recursive: true });
   fs.writeFileSync(backup, JSON.stringify(current, null, 2));
-  console.log(`\nOld settings saved in ${backup}`);
+  log(`\nOld settings saved in ${backup}`);
 
   let failed = 0;
   const attempt = async (label: string, work: () => Promise<unknown>) => {
     try {
       await work();
-      console.log(`✓ ${label}`);
+      log(`✓ ${label}`);
     } catch (err) {
       failed++;
-      console.log(`✗ ${label}: ${err instanceof Error ? err.message : err}`);
+      log(`✗ ${label}: ${err instanceof Error ? err.message : err}`);
     }
   };
   for (const { label, request } of changes) {
@@ -186,24 +182,48 @@ async function main() {
       })
     );
   }
-  if (newBanner) {
+  if (banner) {
+    const { data, hash } = bannerFile();
     await attempt('Banner', async () => {
       await call(accessToken, 'https://www.googleapis.com/upload/youtube/v3/channelBanners/insert?uploadType=media', {
         method: 'POST',
         headers: { 'Content-Type': 'image/jpeg' },
-        body: new Uint8Array(banner),
+        body: new Uint8Array(data),
       });
-      fs.writeFileSync(BANNER_STATE, JSON.stringify({ hash: bannerHash }));
+      fs.writeFileSync(BANNER_STATE, JSON.stringify({ hash }));
     });
   }
 
   const left = buildChanges(await fetchCurrent(accessToken), CHANNEL_PLAN);
-  if (failed || left.length) {
-    process.exitCode = 1;
-    console.log(`\nNot everything is confirmed yet: ${left.map((c) => c.label).join(', ') || 'see above'}. YouTube can be slow to update; run npm run channel again in a few minutes.`);
-  } else {
-    console.log('\nDone. YouTube confirms the new texts.');
+  if (!failed && !left.length) {
+    log('\nDone. YouTube confirms the new texts.');
+    return true;
   }
+  log(`\nNot everything is confirmed yet: ${left.map((c) => c.label).join(', ') || 'see above'}. YouTube can be slow to update; check again in a few minutes.`);
+  return false;
+}
+
+async function main() {
+  const preview = await previewChannel();
+  const { title, changes, banner } = preview;
+  if (!changes.length && !banner) return console.log(`${title} already matches the plan.`);
+
+  console.log(`Changes for ${title}   (- now, + new)`);
+  for (const change of changes) {
+    console.log(`\n${change.label}`);
+    change.lines.forEach(show);
+  }
+  if (banner) console.log(`\nBanner\n    + ${CHANNEL_PLAN.banner}`);
+
+  if (!preview.canApply) {
+    return console.log('\nNothing was changed. To apply this, allow the tool to manage the channel: npm run youtube login\nThen run: npm run channel');
+  }
+  if (!process.stdin.isTTY) return console.log('\nNothing was changed. Run this yourself in a terminal to approve it.');
+  const prompt = readline.createInterface({ input: process.stdin, output: process.stdout });
+  const answer = await prompt.question('\nApply all of this to the live channel? Type yes: ');
+  prompt.close();
+  if (answer.trim().toLowerCase() !== 'yes') return console.log('Nothing was changed.');
+  if (!(await applyChannel(preview))) process.exitCode = 1;
 }
 
 if (/channel\.ts$/.test(process.argv[1] ?? '')) {

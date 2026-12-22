@@ -13,7 +13,9 @@ const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const UPLOAD_URL = 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status';
 /** Covers uploading, reading results and changing channel settings. */
 export const MANAGE_SCOPE = 'https://www.googleapis.com/auth/youtube';
-const SCOPES = [MANAGE_SCOPE];
+/** Watch time and retention. Useful, but everything else works without it. */
+const ANALYTICS_SCOPE = 'https://www.googleapis.com/auth/yt-analytics.readonly';
+const SCOPES = [MANAGE_SCOPE, ANALYTICS_SCOPE];
 
 export interface Channel { id: string; title: string }
 interface SavedLogin { refreshToken: string; channel: Channel }
@@ -101,7 +103,7 @@ export async function login(): Promise<Channel> {
       grant_type: 'authorization_code', code, code_verifier: verifier, redirect_uri: redirectUri,
     });
     const granted = (token.scope ?? '').split(' ');
-    if (!token.refresh_token || !SCOPES.every((s) => granted.includes(s))) {
+    if (!token.refresh_token || !granted.includes(MANAGE_SCOPE)) {
       throw new Error('The YouTube permission was not allowed. Sign in again and allow it.');
     }
     const channel = await fetchChannel(token.access_token);
@@ -223,6 +225,51 @@ export async function fetchStats(accessToken: string, ids: string[]) {
     }
   }
   return stats;
+}
+
+const VIDEOS_URL = 'https://www.googleapis.com/youtube/v3/videos';
+
+/** Changes when or whether an uploaded video is public, keeps its other settings, and updates the record. */
+export async function changeVisibility(dir: string, visibility: Visibility, accessToken: string, base = VIDEOS_URL): Promise<UploadRecord> {
+  const record = readRecord(dir);
+  if (!record.videoId) throw new Error('This video is not on YouTube.');
+  const headers = { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' };
+  const read = await fetch(`${base}?part=status&id=${record.videoId}`, { headers, signal: AbortSignal.timeout(30_000) });
+  if (!read.ok) throw new Error(`YouTube returned ${read.status}: ${(await read.text()).slice(0, 300)}`);
+  const live = ((await read.json()) as { items?: Array<{ status: Record<string, unknown> }> }).items?.[0]?.status;
+  if (!live) throw new Error('YouTube no longer has this video.');
+  if (live.privacyStatus === 'public') throw new Error('This video is already public.');
+  // An update erases every setting it leaves out.
+  const { license, embeddable, publicStatsViewable, selfDeclaredMadeForKids } = live;
+  const res = await fetch(`${base}?part=status`, {
+    method: 'PUT',
+    headers,
+    body: JSON.stringify({
+      id: record.videoId,
+      status: {
+        license, embeddable, publicStatsViewable, selfDeclaredMadeForKids,
+        privacyStatus: visibility.privacy,
+        ...(visibility.publishAt ? { publishAt: visibility.publishAt } : {}),
+      },
+    }),
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!res.ok) throw new Error(`YouTube refused the change (${res.status}): ${(await res.text()).slice(0, 300)}`);
+  const { status } = (await res.json()) as UploadedVideo;
+  const next: UploadRecord = { ...record, privacy: status?.privacyStatus, publishAt: status?.publishAt };
+  saveRecord(dir, next);
+  return next;
+}
+
+/** Deletes the video from YouTube for good. The file on this PC stays. */
+export async function deleteFromYouTube(dir: string, accessToken: string, base = VIDEOS_URL) {
+  const record = readRecord(dir);
+  if (!record.videoId) throw new Error('This video is not on YouTube.');
+  const res = await fetch(`${base}?id=${record.videoId}`, {
+    method: 'DELETE', headers: { Authorization: `Bearer ${accessToken}` }, signal: AbortSignal.timeout(30_000),
+  });
+  if (!res.ok && res.status !== 404) throw new Error(`YouTube refused to delete it (${res.status}): ${(await res.text()).slice(0, 300)}`);
+  fs.renameSync(recordFile(dir), path.join(dir, `youtube.deleted-${record.videoId}.json`));
 }
 
 /** Uploads once. An interrupted upload continues in the same session, so it cannot create a second video. */

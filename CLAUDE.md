@@ -18,11 +18,16 @@ Read `README.md` for the commands, moving to a new PC, and switching accounts. R
 
 `jobs.ts` works out a video's status from these files. `daily.ts` is the scheduled job, `review.ts` the approval, `channel.ts` the channel page.
 
+## Panel
+
+`npm run admin` starts `admin/server.ts` on 127.0.0.1:4100. `admin/api.ts` holds the actions and calls the same functions as the commands, `admin/runner.ts` runs one pipeline command at a time, and `admin/ui/` is the React page. Keep it on 127.0.0.1 and keep the host and `X-Panel` checks: the panel can publish. `server.ts` in the root is the older brand studio and is not used by it.
+
 ## Rules
 
 - Never print, commit or paste values from `.env` or `.env.youtube-token.json`.
-- Publishing and channel changes need the owner's approval. The commands ask for a typed `yes`; do not work around that.
+- Publishing and channel changes need the owner's approval: a typed `yes` in the commands, or a click and a confirmation in the panel. Do not call either on the owner's behalf.
 - Do not delete `videos/`: it is the only record of what has been made, uploaded and scheduled.
+- One video per hero. `orderHeroes` in `heroes.ts` skips every hero the channel already covers.
 - Facts in scripts come only from the official dota2.com biography. The older ideas in `src/utils/viralGrowthKit.ts` contain invented lore.
 
 ## Good to know

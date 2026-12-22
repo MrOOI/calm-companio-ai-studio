@@ -2,8 +2,9 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { VIDEOS_DIR } from './config';
-import { type Job, STATS_FILE, type Stats, isTemporary, listJobs, writeJson } from './jobs';
+import { type Job, STATS_FILE, type Stats, isTemporary, listJobs, lock, writeJson } from './jobs';
 import { makeVideo, nextJob } from './make-video';
+import { fetchOverview, saveHistory } from './stats';
 import { connect, fetchStats } from './youtube';
 
 // Three videos fit the free daily image allowance (10,000 units) even when some scenes are redone.
@@ -25,25 +26,6 @@ function logToFile() {
       fs.appendFileSync(file, `${args.join(' ')}\n`);
     };
   }
-}
-
-/** Only one run at a time. Returns the unlock function, or null when another run is active. */
-function lock(): (() => void) | null {
-  const file = path.join(VIDEOS_DIR, 'daily.lock');
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      fs.writeFileSync(file, String(process.pid), { flag: 'wx' });
-      return () => fs.rmSync(file, { force: true });
-    } catch {
-      try {
-        process.kill(Number(fs.readFileSync(file, 'utf8')), 0);
-        return null;
-      } catch {
-        fs.rmSync(file, { force: true }); // Left by a run that was cut off.
-      }
-    }
-  }
-  return null;
 }
 
 function notify(message: string): Promise<void> {
@@ -70,8 +52,10 @@ async function updateStats() {
   const ids = listJobs().flatMap((j) => j.record.videoId ?? []);
   if (!ids.length) return;
   try {
-    const stats: Stats = await fetchStats((await connect()).accessToken, ids);
+    const { accessToken } = await connect();
+    const stats: Stats = await fetchStats(accessToken, ids);
     writeJson(STATS_FILE, stats);
+    saveHistory(await fetchOverview(accessToken));
   } catch (err) {
     console.log(`View counts not updated: ${err instanceof Error ? err.message : err}`);
   }

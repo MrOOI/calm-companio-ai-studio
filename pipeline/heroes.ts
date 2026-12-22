@@ -35,10 +35,15 @@ export async function fetchHeroes(): Promise<Hero[]> {
     .sort((a, b) => b.popularity - a.popularity);
 }
 
-/** Heroes with the fewest videos first, then by popularity. */
-export function orderHeroes(heroes: Hero[], used: Topic[]): Hero[] {
-  const count = (id: number) => used.filter((t) => t.heroId === id).length;
-  return [...heroes].sort((a, b) => count(a.id) - count(b.id) || b.popularity - a.popularity);
+/** Published on the channel before this tool existed. */
+const COVERED_EARLIER = ['enchantress', 'pudge', 'centaur', 'night_stalker', 'slark', 'slardar', 'bristleback'];
+
+/** One video per hero: only heroes the channel does not cover yet, most played first. Rejected heroes come back last. */
+export function orderHeroes(heroes: Hero[], done: Topic[], rejected: Topic[] = []): Hero[] {
+  const has = (topics: Topic[], id: number) => topics.some((t) => t.heroId === id);
+  return heroes
+    .filter((h) => !COVERED_EARLIER.includes(h.slug) && !has(done, h.id))
+    .sort((a, b) => Number(has(rejected, a.id)) - Number(has(rejected, b.id)) || b.popularity - a.popularity);
 }
 
 const simple = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
