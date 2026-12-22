@@ -36,7 +36,7 @@ export async function recordVoice(script: VideoScript, mp3Path: string): Promise
 export function buildTimeline(script: VideoScript, alignment: Alignment): Timeline {
   const expected = script.scenes.map((s) => s.narration.trim()).join(SEPARATOR);
   if (alignment.characters.join('') !== expected) {
-    throw new Error('The voice timings do not match the script. Use --redo voice.');
+    throw new Error('The voice timings do not match the script. Run: npm run make-video redo voice');
   }
   const starts = alignment.character_start_times_seconds;
   const ends = alignment.character_end_times_seconds;

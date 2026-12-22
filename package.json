@@ -11,7 +11,8 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test": "tsx --test src/utils/*.test.ts pipeline/*.test.ts",
-    "make-video": "tsx pipeline/make-video.ts"
+    "make-video": "tsx pipeline/make-video.ts",
+    "youtube": "tsx pipeline/publish.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

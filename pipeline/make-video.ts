@@ -13,10 +13,10 @@ const STEPS = ['script', 'voice', 'images', 'render'] as const;
 type Step = (typeof STEPS)[number];
 
 const USAGE = `Usage:
-  npm run make-video                      next unused idea
-  npm run make-video -- pudge             next unused idea for one hero
-  npm run make-video -- pudge blindspot   one exact idea
-  npm run make-video -- --redo images     latest video again, from: ${STEPS.join(', ')}
+  npm run make-video                   next unused idea
+  npm run make-video pudge             next unused idea for one hero
+  npm run make-video pudge blindspot   one exact idea
+  npm run make-video redo images       latest video again, from: ${STEPS.join(', ')}
 
 Heroes: ${Object.keys(HERO_LORE_SEEDS).join(', ')}
 Angles: ${HOOK_ARCHETYPES.map((a) => a.id).join(', ')}
@@ -52,7 +52,7 @@ function clearFrom(step: Step, dir: string) {
 
 function chooseJob(args: string[]): Job {
   const jobs = listJobs();
-  const redoAt = args.indexOf('--redo');
+  const redoAt = args.indexOf('redo');
   if (redoAt >= 0) {
     const step = args[redoAt + 1] as Step;
     const [hero, angle] = args.filter((_, i) => i !== redoAt && i !== redoAt + 1);
@@ -70,7 +70,7 @@ function chooseJob(args: string[]): Job {
   const topic = hero && angle ? { hero, angle } : pickNextTopic(jobs.map((j) => j.topic), hero);
   if (!topic) throw new Error('No unused ideas left. Add more in src/utils/viralGrowthKit.ts, or add a hero reference image.');
   if (jobs.some((j) => j.topic.hero === topic.hero && j.topic.angle === topic.angle)) {
-    throw new Error('That idea already has a video. Use --redo to make it again.');
+    throw new Error('That idea already has a video. Use redo to make it again.');
   }
   const dir = path.join(VIDEOS_DIR, `${new Date().toISOString().slice(0, 10)}-${topic.hero}-${topic.angle}`);
   fs.mkdirSync(dir, { recursive: true });
@@ -94,7 +94,7 @@ async function step<T>(label: string, file: string, work: () => Promise<T>): Pro
 
 async function main() {
   const args = process.argv.slice(2);
-  if (args.includes('--help')) return console.log(USAGE);
+  if (args.includes('help')) return console.log(USAGE);
   const { dir, topic } = chooseJob(args);
   const heroName = HERO_LORE_SEEDS[topic.hero].name;
   const at = (file: string) => path.join(dir, file);
