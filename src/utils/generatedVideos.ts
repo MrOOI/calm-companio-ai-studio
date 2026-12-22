@@ -380,6 +380,64 @@ const PUDGE_CUES: ScriptCue[] = [
   },
 ];
 
+const ENCHANTRESS_CUES: ScriptCue[] = [
+  {
+    id: 'e1',
+    label: 'The Hook',
+    startSec: 0.3,
+    endSec: 5.95,
+    text: 'What if the forest could speak... and only one soul in the world could hear it?',
+    breakAfterSec: 0.4,
+  },
+  {
+    id: 'e2',
+    label: 'Aiushtha',
+    startSec: 6.35,
+    endSec: 16.35,
+    text: 'Her name is Aiushtha. Known as the Enchantress, she wanders through ancient forests, bringing laughter, friendship, and healing wherever she goes.',
+    breakAfterSec: 0.4,
+  },
+  {
+    id: 'e3',
+    label: 'A World in Danger',
+    startSec: 16.8,
+    endSec: 27.45,
+    text: 'But the natural world is suffering. Wars consume forests to build ships and siege engines. Even peaceful kingdoms cut down trees for homes and fire.',
+    breakAfterSec: 0.4,
+  },
+  {
+    id: 'e4',
+    label: 'The Forgotten Creatures',
+    startSec: 27.85,
+    endSec: 37.2,
+    text: 'Among the trees live countless small creatures. Their homes disappear, their voices go unheard, and few remember they even exist.',
+    breakAfterSec: 0.4,
+  },
+  {
+    id: 'e5',
+    label: 'The One Who Listens',
+    startSec: 37.6,
+    endSec: 46.15,
+    text: 'But Aiushtha listens. She gathers their stories, befriends the creatures of the woods, and carries their hopes beyond the forest.',
+    breakAfterSec: 0.4,
+  },
+  {
+    id: 'e6',
+    label: 'More Than Innocence',
+    startSec: 46.55,
+    endSec: 55.85,
+    text: 'Her gentle spirit is more than simple kindness. Nature itself answers her call, as woodland spirits bring healing to those around her.',
+    breakAfterSec: 0.4,
+  },
+  {
+    id: 'e7',
+    label: 'The Enchantress',
+    startSec: 56.3,
+    endSec: 67.3,
+    text: 'She does not seek glory or kingdoms. She believes a little joy can change the world. And wherever the forest needs a voice... Aiushtha will be there.',
+  },
+];
+
 const SLARDAR_CUES: ScriptCue[] = [
   {
     id: 's1',
@@ -882,6 +940,47 @@ export const GENERATED_VIDEOS: GeneratedVideoSpec[] = [
     cues: PUDGE_CUES,
     script: buildElevenLabsScript(PUDGE_CUES),
     recommendedTitle: 'A Battlefield Where Nothing Can Decay… (Pudge Lore) #Shorts',
+    recommendedPlaylist: 'Dota 2 Forgotten Legends — Dark Fantasy Lore Shorts',
+  },
+  {
+    indexLabel: '11',
+    cut: 'enchantress',
+    shortLabel: 'Enchantress',
+    heading: 'Aiushtha — The Voice of the Forest (Enchantress)',
+    category: 'YouTube Short',
+    aspect: 'vertical',
+    specsLine: '1080 × 1920 px (9:16 Full HD Shorts) · 30 fps · 1:08.5 Burned Script + All 7 Voices · Peaks < -12 dB',
+    baseFilename: 'calm-companion-enchantress-aiushtha.mp4',
+    posterSrc: '/assets/calm-companion-enchantress-poster.jpg',
+    exactBytes: 10818119,
+    bedLabel: 'enchanted forest breeze & pastoral score',
+    hasEmbeddedVoice: true,
+    voicePromptLabel: 'Replace / Re-Sync Enchantress Voiceover',
+    masteringTitle: '7-Scene Guardian of Nature Mini-Documentary (All 7 Voices Synced)',
+    highlights: [
+      {
+        label: 'All 7 Uploaded Voices Mixed to Exact Scenes',
+        detail:
+          'Scene 01 Hook (0:00.30) through Scene 07 Enchantress (0:56.30) pre-mixed at -14 LUFS over soft woodland wind and pastoral fantasy harmony (-12.8 dB peak ceiling).',
+      },
+      {
+        label: 'Canonical Aiushtha Design & Clean 9:16 Framing',
+        detail:
+          'Consistent auburn braided hair, pink floral wreath, pointed deer ears, green leaf bodice, spotted fawn body, and golden spear across every scene with zero logos or HUD clutter.',
+      },
+      {
+        label: 'Phrase-Locked Burned Script Subtitles (1080 × 1920)',
+        detail:
+          'Word-for-phrase serif Shorts captions timed to exact breaths across all 7 ElevenLabs MP3 files inside the safe zone.',
+      },
+    ],
+    elevenLabsPrompt:
+      'Warm, expressive, gently uplifting cinematic storyteller in her 30s to 40s (or gentle documentary narrator), blending forest wonder in the opening, tender sorrow for lost woodland homes in the middle, and radiant hopeful inspiration at the finale.',
+    elevenLabsSettings:
+      'Pre-Mixed with all 7 uploaded scenes · Burned-in phrase captions · Optional single-track re-sync supported',
+    cues: ENCHANTRESS_CUES,
+    script: buildElevenLabsScript(ENCHANTRESS_CUES),
+    recommendedTitle: 'What If the Forest Could Speak… (Enchantress Lore) #Shorts',
     recommendedPlaylist: 'Dota 2 Forgotten Legends — Dark Fantasy Lore Shorts',
   },
 ];

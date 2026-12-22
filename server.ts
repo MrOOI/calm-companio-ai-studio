@@ -42,6 +42,8 @@ const DOWNLOADABLE_VIDEOS: Record<string, string> = {
     'calm-companion-centaur-warrunner-bradwarden.mp4',
   'calm-companion-pudge-endless-carnage.mp4':
     'calm-companion-pudge-endless-carnage.mp4',
+  'calm-companion-enchantress-aiushtha.mp4':
+    'calm-companion-enchantress-aiushtha.mp4',
 };
 
 const MIXED_VIDEO_DIR = path.join(os.tmpdir(), 'calm-companion-mixed');
@@ -62,6 +64,7 @@ const VALID_CUTS: readonly VideoCutId[] = [
   'night-stalker',
   'centaur-warrunner',
   'pudge',
+  'enchantress',
   'slardar',
   'bristleback',
   'christmas',
@@ -277,6 +280,8 @@ async function startServer() {
           ? 'calm-companion-centaur-warrunner-bradwarden.mp4'
           : cut === 'pudge'
           ? 'calm-companion-pudge-endless-carnage.mp4'
+          : cut === 'enchantress'
+          ? 'calm-companion-enchantress-aiushtha.mp4'
           : cut === 'slark'
           ? 'calm-companion-slark-dark-reef.mp4'
           : 'calm-companion-cozy-cabin-ready.mp4';
@@ -328,7 +333,8 @@ async function startServer() {
           cut === 'slark-cut' ||
           cut === 'night-stalker' ||
           cut === 'centaur-warrunner' ||
-          cut === 'pudge'
+          cut === 'pudge' ||
+          cut === 'enchantress'
             ? '-8dB'
             : cut === 'christmas'
             ? '-6dB'
@@ -338,6 +344,8 @@ async function startServer() {
             ? 595
             : cut === 'bristleback'
             ? 120
+            : cut === 'enchantress'
+            ? 67
             : cut === 'centaur-warrunner' || cut === 'pudge'
             ? 65
             : cut === 'slardar'
@@ -360,7 +368,8 @@ async function startServer() {
               cut === 'slark-cut' ||
               cut === 'night-stalker' ||
               cut === 'centaur-warrunner' ||
-              cut === 'pudge'
+              cut === 'pudge' ||
+              cut === 'enchantress'
             ? 1.5
             : 4;
 
@@ -417,6 +426,8 @@ async function startServer() {
             ? 'calm-companion-centaur-warrunner-voiced-ready.mp4'
             : cut === 'pudge'
             ? 'calm-companion-pudge-voiced-ready.mp4'
+            : cut === 'enchantress'
+            ? 'calm-companion-enchantress-voiced-ready.mp4'
             : cut === 'slark'
             ? 'calm-companion-slark-voiced-ready.mp4'
             : cut === 'christmas'

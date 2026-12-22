@@ -72,47 +72,44 @@ export interface ValidationIssue {
 }
 
 export const GENERATED_IMAGES = {
-  bannerScene: '/src/assets/images/calm_companion_banner_scene_1795763017002.jpg',
-  sleepCabin: '/src/assets/images/calm_companion_thumb_sleep_1795763017760.jpg',
-  forestRain: '/src/assets/images/calm_companion_thumb_rain_1795763018367.jpg',
-  stillLake: '/src/assets/images/calm_companion_thumb_peace_1795763018116.jpg',
-  userReference: '/assets/aistudio/image_c2b96127.png',
+  bannerScene: '/src/assets/images/mythos_banner_scene_1797329375192.jpg',
+  slarkPrison: '/src/assets/images/mythos_thumb_slark_1797329374970.jpg',
+  pudgeBattlefield: '/src/assets/images/mythos_thumb_pudge_1797329377954.jpg',
+  aiushthaForest: '/src/assets/images/mythos_thumb_aiushtha_1797329377092.jpg',
+  userReference: '/src/assets/images/mythos_banner_scene_1797329375192.jpg',
 } as const;
 
 export const DEFAULT_CHANNEL_CONFIG: ChannelConfig = {
-  channelName: 'Calm Companion',
-  handle: '@CalmCompanion',
-  tagline: 'Your peaceful place to unwind.',
-  pillars: 'SLEEP · RELAX · RECHARGE',
-  aboutDescription: `Welcome to Calm Companion — your peaceful place to unwind.
+  channelName: 'Dota Mythos',
+  handle: '@DotaMythos',
+  tagline: 'The Dark History Behind Every Hero.',
+  pillars: 'DAILY LORE SHORTS · 32S SECRETS · CANONICAL DOTA 2',
+  aboutDescription: `Before the Ancients ever clashed, every hero survived a curse, prison, or betrayal nobody talks about.
 
-Here you will find guided meditations, soothing soundscapes, cozy night cabins, and gentle stress relief sessions crafted to help you quiet a busy mind and return to inner peace.
+Welcome to Dota Mythos — daily 32-second dark-fantasy lore Shorts uncovering the untold truths hidden inside official Dota 2 hero biographies.
 
-Whether you are winding down for deep sleep, pausing for a calm breath during a stressful day, or seeking mindful stillness through guided meditation, you are always welcome here.
+One Point of View. One Daily Format:
+• 0:00–0:02.5 — Cold mystery hook with zero filler
+• 0:02.5–0:25 — Rapid dark-fantasy lore escalation
+• 0:25–0:32 — Hero reveal & seamless loop bridge
 
-What you will find on this channel:
-• Guided Meditations for Anxiety & Stress Relief
-• Deep Sleep Ambience & Starry Cabin Nights
-• Inner Peace Reflections & Breathwork Pauses
-• Screen-Friendly Dark Visuals with Zero Mid-Roll Interruptions
-
-New peaceful sanctuary videos every Tuesday and Friday evening.
-Breathe slow. Let go of today. You are safe to unwind.`,
-  contactEmail: 'hello@calmcompanion.studio',
+New Dota 2 Hero Lore Short every single day at 16:30 UTC.
+Comment which hero's dark origin should be uncovered tomorrow.`,
+  contactEmail: 'lore@dotamythos.studio',
   country: 'United States',
   channelKeywords: [
-    'inner peace',
-    'guided meditation',
-    'stress relief',
-    'calm companion',
-    'anxiety relief meditation',
-    'deep sleep ambience',
-    'cozy cabin night',
-    'mindfulness for stress',
-    'nervous system reset',
-    'relaxing rain sounds',
-    'sleep meditation',
-    'evening unwind',
+    'dota 2 lore',
+    'dota 2 shorts',
+    'dota 2 story',
+    'dota mythos',
+    'dota 2 hero origins',
+    'dota 2 explained',
+    'dark fantasy lore',
+    'pudge lore dota 2',
+    'slark dark reef',
+    'night stalker balanar lore',
+    'dota 2 secrets',
+    'dota 2 cinematic',
   ],
   madeForKids: 'no',
   automaticCaptions: true,
@@ -120,119 +117,52 @@ Breathe slow. Let go of today. You are safe to unwind.`,
   commentModeration: 'hold_inappropriate',
   watermarkTiming: 'entire_video',
   links: [
-    { title: 'Evening Sleep Playlist', url: 'https://youtube.com/@CalmCompanion/playlists' },
-    { title: 'Spotify Calm Audio', url: 'https://open.spotify.com' },
-    { title: 'Instagram', url: 'https://instagram.com' },
+    { title: 'Daily Hero Lore Shorts', url: 'https://youtube.com/@DotaMythos/shorts' },
+    { title: 'Forgotten Origins Series', url: 'https://youtube.com/@DotaMythos/playlists' },
+    { title: 'Request Next Hero', url: 'https://youtube.com/@DotaMythos/community' },
   ],
-  trailerTitle: 'Welcome to Calm Companion — A Quiet Sanctuary for Inner Peace (3 Min)',
-  returningVideoTitle: 'Snowfall Outside a Warm Forest Cabin — 8 Hours Deep Sleep & Inner Calm',
+  trailerTitle: '10,000 Locked In. Only ONE Escaped Dark Reef — Slark Lore #shorts',
+  returningVideoTitle: 'Why Nothing Can Rot on the Fields of Endless Carnage — Pudge #shorts',
   homeSections: [
-    'For you',
-    'Cozy Rainy Cabins & Fireplace Ambience',
-    'Deep Sleep & Snowy Night Cabins',
-    'Inner Peace & Quiet Reflection',
-    'Gentle Rain & Forest Sanctuary',
+    'Shorts',
+    'Dota 2 Forgotten Legends — Dark Fantasy Lore',
+    'Dota 2 Heroes: Sad Beginnings & Hidden Origins',
+    'Cursed Battlefields & Deep Abyss Vaults',
+    'Primeval Forests & Monsters Before Dawn',
   ],
-  uploadCategory: 'People & Blogs',
-  uploadVisibility: 'Unlisted',
+  uploadCategory: 'Gaming',
+  uploadVisibility: 'Public',
   uploadLicense: 'Standard YouTube License',
-  defaultVideoTitleTemplate: '[Scene / Mood] — [Duration] for Inner Peace & Deep Sleep',
-  defaultVideoDescription: `Take a slow breath and settle in. Welcome back to Calm Companion — your peaceful place to unwind.
+  defaultVideoTitleTemplate: '[Shock Hook / Mystery] — [Hero Name] Lore #shorts',
+  defaultVideoDescription: `One rule broken. One forgotten dark origin in official Dota 2 lore.
 
-This session is designed with soft warm lighting, gentle natural acoustics, and zero mid-roll ads so your rest and inner peace remain uninterrupted.
+Daily 32-second dark-fantasy hero secrets — subscribe so you never miss tomorrow's hero.
+Which hero should we uncover next? Most-liked comment wins tomorrow's episode.
 
-Best experienced:
-• With screen brightness dimmed for evening wind-down
-• Using warm headphones or low-volume bedside speakers
-• Paired with 4-7-8 breathing for the first two minutes
-
-Chapters:
-00:00:00 Settling In & Gentle Breathing
-00:05:00 Deep Cabin Stillness
-02:00:00 Steady Midnight Ambience
-06:00:00 Soft Dawn Transition
-
-Explore more sanctuaries:
-• Deep Sleep & Snowy Cabins: https://youtube.com/@CalmCompanion/playlists
-• Inner Peace & Quiet Reflection: https://youtube.com/@CalmCompanion/playlists
-
-#CalmCompanion #InnerPeace #DeepSleep #SleepAmbience #Relaxation`,
+#dota2 #dota2lore #shorts`,
   defaultVideoTags: [
-    'calm companion',
-    'inner peace',
-    'sleep ambience',
-    'cozy cabin sleep',
-    'relaxing sounds for sleep',
-    'mindful rest',
-    'anxiety relief',
-    'peaceful evening',
-    'no midroll ads sleep',
-    'forest night ambience',
+    'dota 2',
+    'dota 2 lore',
+    'dota 2 shorts',
+    'dota 2 story',
+    'dota 2 hero lore',
+    'dota mythos',
+    'dota 2 secrets',
+    'gaming lore',
+    'dark fantasy',
+    'dota 2 cinematic',
   ],
 };
 
 export const RECOMMENDED_PLAYLISTS: PlaylistSpec[] = [
   {
-    id: 'cozy-rainy-cabins-fireplace',
-    title: 'Cozy Rainy Cabins & Fireplace Ambience',
-    description: `Step inside a warm wooden cabin while steady mountain rain falls outside the window and soft hearth firelight glows beside you.
+    id: 'dota2-forgotten-legends',
+    title: 'Dota 2 Forgotten Legends — Dark Fantasy Lore Shorts',
+    description: `Daily 32-second dark-fantasy mini-documentaries exploring ancient abyssal prisons, monsters from before the first dawn, and cursed battlefields of Dota 2.
 
-Crafted for deep evening relaxation, stress relief, reading, and uninterrupted sleep with smoothed transitions, gentle acoustics, and zero mid-roll ads.
-
-New rainy cabin sanctuaries added weekly — save this playlist for effortless night-after-night calm.`,
-    focus: 'Rainy Cabin & Hearth · 2–60+ Mins · Zero Mid-Rolls',
-    recommendedCount: 'Start with Cozy Cabin Welcome + 10-Min Loop',
-    settings: {
-      visibility: 'Public',
-      ordering: 'Manual (Pin 2-min welcome first, then longest loops)',
-      addNewVideosToTop: false,
-      officialSeriesPlaylist: true,
-      allowEmbedding: true,
-      allowCollaborators: false,
-      midRollAds: 'Disabled (Pre-roll only once monetized)',
-    },
-  },
-  {
-    id: 'deep-sleep-cabins',
-    title: 'Deep Sleep & Snowy Night Cabins',
-    description:
-      'Long-form 8-hour winter cabin nights, crackling hearth warmth, and quiet starry skies crafted for uninterrupted sleep.',
-    focus: 'Sleep · 3–8 Hours · Zero Mid-Rolls',
-    recommendedCount: 'Start with 4 videos',
-    settings: {
-      visibility: 'Public',
-      ordering: 'Manual (Longest 8-hour sessions first)',
-      addNewVideosToTop: true,
-      officialSeriesPlaylist: true,
-      allowEmbedding: true,
-      allowCollaborators: false,
-      midRollAds: 'Disabled (Pre-roll only once monetized)',
-    },
-  },
-  {
-    id: 'inner-peace-reflection',
-    title: 'Inner Peace & Quiet Reflection',
-    description:
-      'Gentle 15 to 45 minute stillness sessions, slow breathing prompts, and serene lakeside visuals to calm an anxious mind.',
-    focus: 'Inner Peace · 15–45 Mins · Guided & Ambient',
-    recommendedCount: 'Start with 4 videos',
-    settings: {
-      visibility: 'Public',
-      ordering: 'Date added (newest first)',
-      addNewVideosToTop: true,
-      officialSeriesPlaylist: false,
-      allowEmbedding: true,
-      allowCollaborators: false,
-      midRollAds: 'Disabled (Pre-roll only once monetized)',
-    },
-  },
-  {
-    id: 'rain-forest-sanctuary',
-    title: 'Gentle Rain & Forest Sanctuary',
-    description:
-      'Covered cedar porch rainfall, misty evergreen woods, and soft lantern ambience for reading, journaling, and calm focus.',
-    focus: 'Relax · 1–3 Hours · Acoustic Rain',
-    recommendedCount: 'Start with 3 videos',
+Official Dota 2 lore only — built with 0–2s scroll-stopper hooks and seamless loop endings.`,
+    focus: '9:16 Vertical Daily Shorts · 29–35s · High Retention Loop',
+    recommendedCount: 'Core Daily Flagship Series',
     settings: {
       visibility: 'Public',
       ordering: 'Date added (newest first)',
@@ -240,57 +170,36 @@ New rainy cabin sanctuaries added weekly — save this playlist for effortless n
       officialSeriesPlaylist: true,
       allowEmbedding: true,
       allowCollaborators: false,
-      midRollAds: 'Disabled (Pre-roll only once monetized)',
-    },
-  },
-  {
-    id: 'morning-reset',
-    title: 'Morning Calm & Nervous System Reset',
-    description:
-      'Soft sunrise light and warm acoustic drones to begin your morning gently without rush or overwhelm.',
-    focus: 'Recharge · 10–20 Mins · Morning Ritual',
-    recommendedCount: 'Start with 3 videos',
-    settings: {
-      visibility: 'Public',
-      ordering: 'Date added (newest first)',
-      addNewVideosToTop: true,
-      officialSeriesPlaylist: false,
-      allowEmbedding: true,
-      allowCollaborators: false,
-      midRollAds: 'Pre-roll only',
-    },
-  },
-  {
-    id: 'peaceful-christmas-memories',
-    title: 'Peaceful Christmas Memories & Holiday Calm',
-    description: `Nostalgic Christmas music box melodies, warm glowing lamps, and quiet holiday stillness to help you slow down and remember peaceful winter days.
-
-Gentle acoustic pacing, soft golden light, and zero sudden volume spikes or mid-roll ads.`,
-    focus: 'Holiday Peace · 2–30 Mins · Zero Mid-Rolls',
-    recommendedCount: 'Start with Peaceful Christmas Memories (2 Min)',
-    settings: {
-      visibility: 'Public',
-      ordering: 'Date added (newest first)',
-      addNewVideosToTop: true,
-      officialSeriesPlaylist: true,
-      allowEmbedding: true,
-      allowCollaborators: false,
-      midRollAds: 'Disabled (Pre-roll only once monetized)',
+      midRollAds: 'Disabled (Short-form uninterrupted story)',
     },
   },
   {
     id: 'dota2-heroes-sad-beginnings',
     title: 'Dota 2 Heroes: Sad Beginnings & Hidden Origins',
-    description: `Every legend carried a quiet scar before anyone knew their name.
+    description: `Every monster carried a hidden scar before anyone feared their name.
 
-In this 2D realistic short story series, step into each hero's painful past without knowing who they are—until the final reveal at the end of the video.
-
-Episode 01 begins in a rain-soaked tavern on the borders of Slom with a beaten brawler who refused to break.`,
-    focus: '9:16 Vertical HD Shorts · 2–3 Mins · Mystery Reveal',
-    recommendedCount: 'Episode 01: Bristleback (Rigwarl) Ready',
+Step into each hero's brutal turning point without hearing their name—until the final reveal at 0:25.`,
+    focus: '9:16 Vertical Shorts · Mystery Identity Reveal',
+    recommendedCount: 'Pudge, Bristleback & Centaur Ready',
     settings: {
       visibility: 'Public',
-      ordering: 'Manual (Episode 01 onward in story order)',
+      ordering: 'Manual (Strongest hook episodes first)',
+      addNewVideosToTop: true,
+      officialSeriesPlaylist: true,
+      allowEmbedding: true,
+      allowCollaborators: false,
+      midRollAds: 'Disabled (Short-form uninterrupted story)',
+    },
+  },
+  {
+    id: 'cursed-vaults-deep-abyss',
+    title: 'Cursed Prisons & Deep Ocean Vaults',
+    description: `Dark Reef Penitentiary, the sunken Slithereen cities, and the prisoners who survived crushing ocean depths.`,
+    focus: 'Slark & Slardar Lore Arc · Dark Underwater Fantasy',
+    recommendedCount: 'Slark (2 cuts) & Slardar Ready',
+    settings: {
+      visibility: 'Public',
+      ordering: 'Manual (Slardar Guard -> Slark Escape)',
       addNewVideosToTop: false,
       officialSeriesPlaylist: true,
       allowEmbedding: true,
@@ -299,18 +208,16 @@ Episode 01 begins in a rain-soaked tavern on the borders of Slom with a beaten b
     },
   },
   {
-    id: 'dota2-forgotten-legends',
-    title: 'Dota 2 Forgotten Legends — Dark Fantasy Lore Shorts',
-    description: `Cinematic 9:16 mini-documentaries exploring the ancient worlds, dark prisons, and forgotten legends of Dota 2.
-
-Featuring official Dota 2 lore, dark-fantasy visual storytelling, and immersive underwater sound design—including Slardar, Guardian of the Deep, and Slark, the only prisoner who escaped Dark Reef.`,
-    focus: '9:16 Vertical HD Shorts · 45–60s · Dark Fantasy Lore',
-    recommendedCount: 'Ep. 01 Slardar & Ep. 02 Slark (Dark Reef) Ready',
+    id: 'first-night-and-forest-spirits',
+    title: 'Monsters Before Dawn & Living Forests',
+    description: `From Balanar surviving the first sunrise to Aiushtha answering the cries of burning woodland spirits.`,
+    focus: 'Night Stalker & Enchantress Lore Arc',
+    recommendedCount: 'Night Stalker & Enchantress Ready',
     settings: {
       visibility: 'Public',
       ordering: 'Date added (newest first)',
       addNewVideosToTop: true,
-      officialSeriesPlaylist: true,
+      officialSeriesPlaylist: false,
       allowEmbedding: true,
       allowCollaborators: false,
       midRollAds: 'Disabled (Short-form uninterrupted story)',
@@ -321,121 +228,108 @@ Featuring official Dota 2 lore, dark-fantasy visual storytelling, and immersive 
 export const SAMPLE_VIDEOS: VideoPreviewItem[] = [
   {
     id: 'v1',
-    title: 'Snowy Forest Cabin Under Starlight — 8 Hours Deep Sleep & Inner Peace',
-    subtitle: '8 HOURS · NO MID-ROLL ADS',
-    duration: '8:00:00',
-    views: '14K views',
-    publishedAgo: '2 days ago',
-    playlist: 'Deep Sleep & Snowy Night Cabins',
-    imageUrl: GENERATED_IMAGES.bannerScene,
+    title: 'Why Nothing Decays on the Fields of Carnage — Pudge #shorts',
+    subtitle: 'FIELDS OF ENDLESS CARNAGE · CURSE-TO-REVEAL',
+    duration: '0:32',
+    views: '42K views',
+    publishedAgo: '1 day ago',
+    playlist: 'Dota 2 Heroes: Sad Beginnings & Hidden Origins',
+    imageUrl: GENERATED_IMAGES.pudgeBattlefield,
   },
   {
     id: 'v2',
-    title: 'Candlelit Window & Quiet Snowfall — Release Overthinking Before Sleep',
-    subtitle: '3 HOURS · WARM HEARTH',
-    duration: '3:00:00',
-    views: '9.2K views',
-    publishedAgo: '6 days ago',
-    playlist: 'Deep Sleep & Snowy Night Cabins',
-    imageUrl: GENERATED_IMAGES.sleepCabin,
+    title: '10,000 Locked In. Only ONE Escaped Dark Reef — Slark #shorts',
+    subtitle: 'DARK REEF PRISON · ONLY SURVIVOR HOOK',
+    duration: '0:31',
+    views: '118K views',
+    publishedAgo: '2 days ago',
+    playlist: 'Cursed Prisons & Deep Ocean Vaults',
+    imageUrl: GENERATED_IMAGES.slarkPrison,
   },
   {
     id: 'v3',
-    title: 'Gentle Rain on the Cedar Porch — Calm Sanctuary for Reading & Peace',
-    subtitle: '2 HOURS · SOFT RAIN',
-    duration: '2:00:00',
-    views: '18K views',
-    publishedAgo: '2 weeks ago',
-    playlist: 'Gentle Rain & Forest Sanctuary',
-    imageUrl: GENERATED_IMAGES.forestRain,
+    title: 'Why Only Enchantress Hears the Dying Forest — Aiushtha #shorts',
+    subtitle: 'PRIMEVAL WOODS · INNOCENT MASK DECEPTION',
+    duration: '0:33',
+    views: '29K views',
+    publishedAgo: '3 days ago',
+    playlist: 'Monsters Before Dawn & Living Forests',
+    imageUrl: GENERATED_IMAGES.aiushthaForest,
   },
   {
     id: 'v4',
-    title: 'Moonrise Over Still Mountain Water — 20 Min Inner Peace Reset',
-    subtitle: '20 MIN · BREATH & STILLNESS',
-    duration: '20:14',
-    views: '6.8K views',
-    publishedAgo: '3 weeks ago',
-    playlist: 'Inner Peace & Quiet Reflection',
-    imageUrl: GENERATED_IMAGES.stillLake,
+    title: 'The First Sunrise Killed Them All — Except Balanar #shorts',
+    subtitle: 'THE FIRST NIGHT · LAST SURVIVOR',
+    duration: '0:32',
+    views: '64K views',
+    publishedAgo: '4 days ago',
+    playlist: 'Monsters Before Dawn & Living Forests',
+    imageUrl: '/assets/calm-companion-night-stalker-poster.jpg',
   },
   {
     id: 'v5',
-    title: 'Midnight Cabin Fireplace & Distant Wind — Unwind After a Heavy Day',
-    subtitle: '4 HOURS · DEEP REST',
-    duration: '4:00:00',
-    views: '11K views',
-    publishedAgo: '1 month ago',
-    playlist: 'Deep Sleep & Snowy Night Cabins',
-    imageUrl: GENERATED_IMAGES.sleepCabin,
+    title: 'The Warrior Who Emptied Druud’s Arena — Centaur Lore #shorts',
+    subtitle: 'ARENA OF DRUUD · CURSE OF VICTORY',
+    duration: '0:31',
+    views: '38K views',
+    publishedAgo: '5 days ago',
+    playlist: 'Dota 2 Heroes: Sad Beginnings & Hidden Origins',
+    imageUrl: '/assets/calm-companion-centaur-poster.jpg',
   },
   {
     id: 'v6',
-    title: 'Quiet Twilight Pines & Soft Mist — Guided Grounding for Inner Calm',
-    subtitle: '30 MIN · INNER PEACE',
-    duration: '30:00',
-    views: '7.4K views',
-    publishedAgo: '1 month ago',
-    playlist: 'Inner Peace & Quiet Reflection',
-    imageUrl: GENERATED_IMAGES.stillLake,
+    title: 'Left for Dead Outside a Slom Tavern — Bristleback #shorts',
+    subtitle: 'BORDERS OF SLOM · FORGOTTEN SCAR',
+    duration: '0:34',
+    views: '51K views',
+    publishedAgo: '6 days ago',
+    playlist: 'Dota 2 Heroes: Sad Beginnings & Hidden Origins',
+    imageUrl: '/assets/calm-companion-sad-beginnings-bristleback-poster.jpg',
   },
 ];
 
 export const SETUP_CHECKLIST: ChecklistItem[] = [
   {
-    id: 'chk-brand-account',
-    step: 'Create Channel as a Brand Account',
-    section: 'Account Setup',
-    detail: 'Use a YouTube Brand Account so you can separate personal history and add future editors safely.',
-  },
-  {
-    id: 'chk-avatar',
-    step: 'Upload 800×800 px Profile Picture',
-    section: 'Customization → Branding',
-    detail: 'Download the Deep Forest Green Moon Emblem PNG from Brand Files and verify the circular crop.',
-  },
-  {
-    id: 'chk-banner',
-    step: 'Upload 2560×1440 px Channel Banner',
-    section: 'Customization → Branding',
-    detail: 'Download the full 2560×1440 px Banner PNG; text sits inside the 1546×423 safe area for phone & desktop.',
-  },
-  {
-    id: 'chk-watermark',
-    step: 'Upload 150×150 px Video Watermark',
-    section: 'Customization → Branding',
-    detail: 'Set display time to "Entire video" so viewers can gently subscribe without leaving full-screen calm.',
+    id: 'chk-niche-reset',
+    step: 'Unlist Off-Niche Sleep/Christmas Videos from Public Feed',
+    section: 'Content → Visibility',
+    detail: 'Stop mixing sleep cabin listeners with Dota 2 viewers so Shorts test batches reach 100% gamers instead of swiping away in < 1s.',
   },
   {
     id: 'chk-basic-info',
-    step: 'Paste Handle, Description & Links',
+    step: 'Rebrand Name, Handle (@DotaMythos) & Single-POV Bio',
     section: 'Customization → Basic info',
-    detail: 'Set handle @CalmCompanion, paste the SEO About text, and add up to 3 curated links.',
+    detail: 'Update your channel name to Dota Mythos, handle @DotaMythos, and single-sentence daily promise.',
+  },
+  {
+    id: 'chk-avatar-banner',
+    step: 'Upload Obsidian & Gold Crest Avatar + Ruined Bastion Banner',
+    section: 'Customization → Branding',
+    detail: 'Download the new 800×800 Avatar and 2560×1440 Banner from Brand Files so your profile screams dark-fantasy gaming lore.',
   },
   {
     id: 'chk-keywords',
-    step: 'Set Channel Keywords & Not Made for Kids',
-    section: 'Settings → Channel',
-    detail: 'Select "No, set this channel as not made for kids" so miniplayer, notifications, and playlists remain active.',
+    step: 'Replace Channel Keywords & Switch Category to Gaming',
+    section: 'Settings → Channel & Upload defaults',
+    detail: 'Remove all meditation/sleep tags; paste Dota 2 lore keywords and set default category to Gaming (Dota 2).',
   },
   {
-    id: 'chk-upload-defaults',
-    step: 'Save Default Video Description & Tags',
-    section: 'Settings → Upload defaults',
-    detail: 'Set default visibility to Unlisted so you can verify dark-screen dimming and zero mid-roll ads before publishing.',
+    id: 'chk-daily-hook',
+    step: 'Apply the 0–2.5s Scroll-Stopper Hook on Today’s Short',
+    section: 'Growth & Hooks Lab',
+    detail: 'Lead with bold center-safe 3-word text and a curiosity contradiction before second 2.0—never start with slow wide scenery.',
   },
   {
-    id: 'chk-playlists',
-    step: 'Create 4 Core Playlists & Pin Home Shelves',
-    section: 'Customization → Layout',
-    detail: 'Organize Home shelves by Sleep, Inner Peace, Rain, and Morning Reset so visitors find their mood immediately.',
+    id: 'chk-loop-pin',
+    step: 'Publish Daily at 16:30 UTC & Pin Hero Poll Comment',
+    section: 'Daily Launch Routine',
+    detail: 'Keep runtime 29–35s with a seamless loop bridge at 0:30, then immediately pin "Which hero should we expose tomorrow?" to spike comment velocity.',
   },
 ];
 
 export function calculateTagCharCount(tags: string[]): number {
   const cleaned = tags.map((t) => t.trim()).filter(Boolean);
   if (cleaned.length === 0) return 0;
-  // YouTube joins tags with commas and counts multi-word quotes or comma separators
   return cleaned.join(',').length;
 }
 
@@ -501,17 +395,17 @@ export function formatYouTubeSettingsDocument(config: ChannelConfig): string {
 
   return [
     `====================================================================`,
-    `CALM COMPANION — COMPLETE YOUTUBE CHANNEL SETTINGS & BRANDING KIT`,
+    `DOTA MYTHOS — SINGLE-POV YOUTUBE SHORTS CHANNEL & GROWTH BLUEPRINT`,
     `====================================================================`,
     ``,
-    `[1] BRAND IDENTITY`,
+    `[1] BRAND IDENTITY (SINGLE POINT OF VIEW)`,
     `Channel Name:        ${config.channelName}`,
     `Handle:              ${config.handle}`,
     `Tagline:             ${config.tagline}`,
     `Content Pillars:     ${config.pillars}`,
-    `Primary Palette:     Deep Forest Green (#0D211C / #132B24)`,
-    `Secondary Palette:   Warm Beige (#E6D5B8 / #F2ECE1)`,
-    `Display Font:        Fraunces`,
+    `Primary Palette:     Obsidian Charcoal (#0A0B0E / #12141A)`,
+    `Secondary Palette:   Ancient Tarnished Gold (#E2B76E / #F3EDE2)`,
+    `Display Font:        Cinzel`,
     `UI & Body Font:      Plus Jakarta Sans`,
     ``,
     `[2] YOUTUBE STUDIO -> CUSTOMIZATION -> BRANDING`,
@@ -554,7 +448,7 @@ export function formatYouTubeSettingsDocument(config: ChannelConfig): string {
     `Default Tags (${calculateTagCharCount(config.defaultVideoTags)}/500 chars):`,
     `${tagsStr}`,
     ``,
-    `[7] RECOMMENDED PLAYLISTS & YOUTUBE SETTINGS`,
+    `[7] DOTA 2 LORE SERIES PLAYLISTS & YOUTUBE SETTINGS`,
     ...RECOMMENDED_PLAYLISTS.flatMap((pl, i) => [
       `${i + 1}. ${pl.title} (${pl.focus})`,
       `   Description: ${pl.description.replace(/\n+/g, ' ')}`,
@@ -564,10 +458,10 @@ export function formatYouTubeSettingsDocument(config: ChannelConfig): string {
 }
 
 export const YOUTUBE_UPLOAD_LIMITS = {
-  bannerMaxBytes: 5_500_000, // Safe margin below YouTube's 6 MB (6,000,000 / 6,291,456 byte) cap
-  avatarMaxBytes: 3_800_000, // Safe margin below YouTube's 4 MB cap
-  thumbnailMaxBytes: 1_900_000, // Safe margin below YouTube's 2 MB cap
-  watermarkMaxBytes: 950_000, // Safe margin below YouTube's 1 MB cap
+  bannerMaxBytes: 5_500_000,
+  avatarMaxBytes: 3_800_000,
+  thumbnailMaxBytes: 1_900_000,
+  watermarkMaxBytes: 950_000,
 } as const;
 
 export function formatFileSize(bytes: number): string {
@@ -582,4 +476,3 @@ export function formatFileSize(bytes: number): string {
 export function getJpegQualityLadder(): number[] {
   return [0.94, 0.9, 0.85, 0.8, 0.74, 0.68];
 }
-

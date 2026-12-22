@@ -42,10 +42,10 @@ export const CopyButton: React.FC<CopyButtonProps> = ({
       type="button"
       onClick={handleCopy}
       aria-label={ariaLabel || `${label} to clipboard`}
-      className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6D5B8] ${
+      className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E2B76E] ${
         copied
-          ? 'bg-[#E6D5B8] text-[#0B1A16] border-[#E6D5B8]'
-          : 'bg-[#142B24] text-[#E6D5B8] border-[#E6D5B8]/25 hover:bg-[#1A382F] hover:border-[#E6D5B8]/45'
+          ? 'bg-[#E2B76E] text-[#0A0B0E] border-[#E2B76E]'
+          : 'bg-[#171A22] text-[#E2B76E] border-[#E2B76E]/25 hover:bg-[#1F232E] hover:border-[#E2B76E]/50'
       } ${className}`}
     >
       {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}

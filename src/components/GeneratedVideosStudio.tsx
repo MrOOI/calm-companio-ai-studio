@@ -36,6 +36,7 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
     'night-stalker': 0,
     'centaur-warrunner': 0,
     pudge: 0,
+    enchantress: 0,
     slardar: 0,
     bristleback: 0,
     christmas: 0,
@@ -50,6 +51,7 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
     'night-stalker': 0,
     'centaur-warrunner': 0,
     pudge: 0,
+    enchantress: 0,
     slardar: 0,
     bristleback: 0,
     christmas: 0,
@@ -225,16 +227,16 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
       {/* Page Intro & Quick Jump Navigation */}
       <div className="space-y-4">
         <div className="space-y-2 max-w-2xl">
-          <p className="text-xs font-mono tracking-wider text-[#B3C0B8]">
+          <p className="text-xs font-mono tracking-wider text-[#A4AAB5]">
             GENERATED VIDEOS
           </p>
           <h1
             id="generated-videos-heading"
-            className="font-display text-3xl sm:text-4xl font-medium tracking-tight text-[#F2ECE1]"
+            className="font-display text-3xl sm:text-4xl font-medium tracking-tight text-[#F3EDE2]"
           >
             Mastered Videos — Separate Sections
           </h1>
-          <p className="text-sm sm:text-base text-[#B3C0B8] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#A4AAB5] leading-relaxed">
             Each generated video has its own independent preview player, download file, narration script, and isolated ElevenLabs voiceover mixer.
           </p>
         </div>
@@ -248,7 +250,7 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
               key={video.cut}
               type="button"
               onClick={() => scrollToSection(video.cut)}
-              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#11251F] border border-[#E6D5B8]/20 text-[#E6D5B8] hover:bg-[#162F28] transition-colors whitespace-nowrap shrink-0"
+              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12141A] border border-[#E2B76E]/20 text-[#E2B76E] hover:bg-[#181B24] transition-colors whitespace-nowrap shrink-0"
             >
               {video.indexLabel}. {video.shortLabel}
             </button>
@@ -260,7 +262,7 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
         <div
           role="status"
           aria-live="polite"
-          className="px-4 py-3 rounded-lg bg-[#142B24] border border-[#E6D5B8]/35 text-xs font-medium text-[#E6D5B8]"
+          className="px-4 py-3 rounded-lg bg-[#12141A] border border-[#E2B76E]/35 text-xs font-medium text-[#E2B76E]"
         >
           {statusMessage}
         </div>
@@ -293,25 +295,25 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
               id={`video-section-${video.cut}`}
               data-testid={`video-section-${video.cut}`}
               aria-labelledby={`video-title-${video.cut}`}
-              className="scroll-mt-24 p-6 rounded-xl bg-[#11251F] border border-[#E6D5B8]/15 space-y-5"
+              className="scroll-mt-24 p-6 rounded-xl bg-[#12141A] border border-[#E2B76E]/15 space-y-5"
             >
               {/* Section Header + Direct Download */}
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#B3C0B8]">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#A4AAB5]">
                     <span>{video.category}</span>
                     <span aria-hidden="true">·</span>
                     <span>{isVertical ? 'Vertical 9:16' : 'Widescreen 16:9'}</span>
                   </div>
                   <h2
                     id={`video-title-${video.cut}`}
-                    className="text-lg sm:text-xl font-semibold text-[#F2ECE1]"
+                    className="text-lg sm:text-xl font-semibold text-[#F3EDE2]"
                   >
                     {video.indexLabel}. {video.heading}
                   </h2>
                   <p
                     data-testid={`video-specs-${video.cut}`}
-                    className="text-xs font-mono text-[#B3C0B8] tabular-nums"
+                    className="text-xs font-mono text-[#A4AAB5] tabular-nums"
                   >
                     {video.specsLine} · {sizeLabel} MP4
                   </p>
@@ -324,7 +326,7 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
                   onClick={() =>
                     notifyStatus(`Downloading ${downloadName} (${sizeLabel})`)
                   }
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[#E6D5B8] text-[#0B1A16] hover:bg-[#F2ECE1] transition-colors whitespace-nowrap shrink-0 self-start lg:self-auto"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[#E2B76E] text-[#0D0F14] hover:bg-[#F3EDE2] transition-colors whitespace-nowrap shrink-0 self-start lg:self-auto"
                 >
                   <Download className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>
@@ -341,8 +343,8 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
                   <div
                     className={
                       isVertical
-                        ? 'rounded-lg overflow-hidden bg-[#0B1A16] flex items-center justify-center p-4'
-                        : 'rounded-lg overflow-hidden bg-[#0B1A16]'
+                        ? 'rounded-lg overflow-hidden bg-[#0D0F14] flex items-center justify-center p-4'
+                        : 'rounded-lg overflow-hidden bg-[#0D0F14]'
                     }
                   >
                     <video
@@ -377,7 +379,7 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
                   </div>
                   <p
                     data-testid={`video-audio-source-${video.cut}`}
-                    className="text-[11px] font-mono text-[#B3C0B8]"
+                    className="text-[11px] font-mono text-[#A4AAB5]"
                   >
                     {cutVoice.mixing
                       ? `Mixing "${cutVoice.voiceFileName}" into ${video.shortLabel}...`
@@ -396,13 +398,13 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
                 >
                   {/* Mastering Notes */}
                   <div className="space-y-2">
-                    <h3 className="text-xs font-medium text-[#E6D5B8]">
+                    <h3 className="text-xs font-medium text-[#E2B76E]">
                       {video.masteringTitle}
                     </h3>
-                    <ul className="text-xs text-[#B3C0B8] space-y-1.5 leading-relaxed">
+                    <ul className="text-xs text-[#A4AAB5] space-y-1.5 leading-relaxed">
                       {video.highlights.map((item) => (
                         <li key={item.label}>
-                          • <strong className="text-[#F2ECE1]">{item.label}:</strong>{' '}
+                          • <strong className="text-[#F3EDE2]">{item.label}:</strong>{' '}
                           {item.detail}
                         </li>
                       ))}
@@ -410,9 +412,9 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
                   </div>
 
                   {/* Isolated Voiceover Mixer for This Specific Video */}
-                  <div className="pt-4 border-t border-[#E6D5B8]/12 space-y-3">
+                  <div className="pt-4 border-t border-[#E2B76E]/12 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-medium text-[#E6D5B8]">
+                      <span className="text-xs font-medium text-[#E2B76E]">
                         {video.voicePromptLabel}
                       </span>
                       <div className="flex flex-wrap items-center gap-2">
@@ -435,7 +437,7 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
                             type="button"
                             data-testid={`voice-clear-btn-${video.cut}`}
                             onClick={() => void handleClearVoice(video)}
-                            className="inline-flex items-center gap-1 text-[11px] text-[#B3C0B8] hover:text-[#F2ECE1] underline whitespace-nowrap shrink-0"
+                            className="inline-flex items-center gap-1 text-[11px] text-[#A4AAB5] hover:text-[#F3EDE2] underline whitespace-nowrap shrink-0"
                           >
                             <Trash2 className="w-3 h-3" aria-hidden="true" />
                             <span>Clear {video.shortLabel} Voice</span>
@@ -447,31 +449,31 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
                     {video.elevenLabsPrompt && (
                       <div
                         data-testid={`elevenlabs-prompt-box-${video.cut}`}
-                        className="p-3 rounded-lg bg-[#0B1A16] border border-[#E6D5B8]/15 space-y-1.5"
+                        className="p-3 rounded-lg bg-[#0D0F14] border border-[#E2B76E]/15 space-y-1.5"
                       >
-                        <p className="text-[11px] font-medium text-[#E6D5B8]">
+                        <p className="text-[11px] font-medium text-[#E2B76E]">
                           ElevenLabs Voice Prompt &amp; Settings
                         </p>
-                        <p className="text-[11px] text-[#F2ECE1]/90 leading-relaxed">
+                        <p className="text-[11px] text-[#F3EDE2]/90 leading-relaxed">
                           {video.elevenLabsPrompt}
                         </p>
                         {video.elevenLabsSettings && (
-                          <p className="text-[10px] font-mono text-[#B3C0B8]">
+                          <p className="text-[10px] font-mono text-[#A4AAB5]">
                             {video.elevenLabsSettings}
                           </p>
                         )}
                       </div>
                     )}
 
-                    <p className="text-[11px] text-[#B3C0B8] leading-relaxed">
-                      Aligns your <strong className="text-[#F2ECE1]">{video.shortLabel}</strong> narration to scene cues at <strong className="text-[#F2ECE1]">-14 dB</strong> over the <strong className="text-[#F2ECE1]">-30 dB</strong> {video.bedLabel} bed (peaks &lt; -12 dB). Uploading a new file replaces any previous track immediately.
+                    <p className="text-[11px] text-[#A4AAB5] leading-relaxed">
+                      Aligns your <strong className="text-[#F3EDE2]">{video.shortLabel}</strong> narration to scene cues at <strong className="text-[#F3EDE2]">-14 dB</strong> over the <strong className="text-[#F3EDE2]">-30 dB</strong> {video.bedLabel} bed (peaks &lt; -12 dB). Uploading a new file replaces any previous track immediately.
                     </p>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
                         <label
                           htmlFor={`voice-sync-mode-${video.cut}`}
-                          className="block text-[11px] font-medium text-[#E6D5B8] mb-1"
+                          className="block text-[11px] font-medium text-[#E2B76E] mb-1"
                         >
                           Sync Mode
                         </label>
@@ -486,7 +488,7 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
                               })
                             );
                           }}
-                          className="w-full px-2.5 py-1.5 rounded bg-[#0B1A16] border border-[#E6D5B8]/20 text-xs text-[#F2ECE1] focus:outline-none focus:border-[#E6D5B8]"
+                          className="w-full px-2.5 py-1.5 rounded bg-[#0D0F14] border border-[#E2B76E]/20 text-xs text-[#F3EDE2] focus:outline-none focus:border-[#E2B76E]"
                         >
                           <option value="auto">Auto Sync to Cues</option>
                           <option value="tempo-fit">Smooth Tempo Stretch</option>
@@ -498,11 +500,11 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
                         <div className="flex items-center justify-between text-[11px] mb-1">
                           <label
                             htmlFor={`voice-pace-${video.cut}`}
-                            className="text-[#B3C0B8]"
+                            className="text-[#A4AAB5]"
                           >
                             Pace Trim
                           </label>
-                          <span className="font-mono text-[#E6D5B8] tabular-nums">
+                          <span className="font-mono text-[#E2B76E] tabular-nums">
                             {cutVoice.pace.toFixed(2)}×
                           </span>
                         </div>
@@ -521,7 +523,7 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
                               })
                             );
                           }}
-                          className="w-full accent-[#E6D5B8]"
+                          className="w-full accent-[#E2B76E]"
                         />
                       </div>
 
@@ -529,11 +531,11 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
                         <div className="flex items-center justify-between text-[11px] mb-1">
                           <label
                             htmlFor={`voice-offset-${video.cut}`}
-                            className="text-[#B3C0B8]"
+                            className="text-[#A4AAB5]"
                           >
                             Start Offset
                           </label>
-                          <span className="font-mono text-[#E6D5B8] tabular-nums">
+                          <span className="font-mono text-[#E2B76E] tabular-nums">
                             {cutVoice.offset >= 0
                               ? `+${cutVoice.offset.toFixed(1)}s`
                               : `${cutVoice.offset.toFixed(1)}s`}
@@ -554,7 +556,7 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
                               })
                             );
                           }}
-                          className="w-full accent-[#E6D5B8]"
+                          className="w-full accent-[#E2B76E]"
                         />
                       </div>
                     </div>
@@ -582,7 +584,7 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
                         type="button"
                         disabled={cutVoice.mixing}
                         onClick={() => fileInputRefs.current[video.cut]?.click()}
-                        className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium bg-[#162F28] text-[#E6D5B8] border border-[#E6D5B8]/25 hover:bg-[#1C3B32] disabled:opacity-50 cursor-pointer transition-colors whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium bg-[#181B24] text-[#E2B76E] border border-[#E2B76E]/25 hover:bg-[#212531] disabled:opacity-50 cursor-pointer transition-colors whitespace-nowrap shrink-0"
                       >
                         <Upload className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>
@@ -602,7 +604,7 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
                             cutVoice.voiceFile &&
                             void runVoiceMix(video, cutVoice.voiceFile, false)
                           }
-                          className="px-3 py-2 rounded-lg text-xs font-semibold bg-[#E6D5B8] text-[#0B1A16] hover:bg-[#F2ECE1] disabled:opacity-50 transition-colors whitespace-nowrap shrink-0"
+                          className="px-3 py-2 rounded-lg text-xs font-semibold bg-[#E2B76E] text-[#0D0F14] hover:bg-[#F3EDE2] disabled:opacity-50 transition-colors whitespace-nowrap shrink-0"
                         >
                           {cutVoice.mixing
                             ? 'Syncing...'
@@ -614,13 +616,13 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
                     {cutVoice.voicePreviewUrl && (
                       <div
                         data-testid={`voice-raw-preview-${video.cut}`}
-                        className="p-3 rounded-lg bg-[#0B1A16] border border-[#E6D5B8]/20 space-y-2"
+                        className="p-3 rounded-lg bg-[#0D0F14] border border-[#E2B76E]/20 space-y-2"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                          <span className="font-medium text-[#F2ECE1]">
+                          <span className="font-medium text-[#F3EDE2]">
                             Uploaded Voice File: {cutVoice.voiceFileName}
                           </span>
-                          <span className="font-mono text-[#B3C0B8] tabular-nums">
+                          <span className="font-mono text-[#A4AAB5] tabular-nums">
                             {formatFileSize(cutVoice.voiceBytes)}
                           </span>
                         </div>
@@ -637,7 +639,7 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
                     {activeMixed?.syncSummary && (
                       <p
                         data-testid={`voice-sync-summary-${video.cut}`}
-                        className="text-[11px] text-[#E6D5B8] bg-[#0B1A16] border border-[#E6D5B8]/20 rounded px-2.5 py-1.5"
+                        className="text-[11px] text-[#E2B76E] bg-[#0D0F14] border border-[#E2B76E]/20 rounded px-2.5 py-1.5"
                       >
                         {video.shortLabel}: {activeMixed.syncSummary}
                       </p>
@@ -652,17 +654,17 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
                     {video.cues && video.cues.length > 0 && (
                       <div
                         data-testid={`script-cue-timeline-${video.cut}`}
-                        className="pt-3 border-t border-[#E6D5B8]/10 space-y-2"
+                        className="pt-3 border-t border-[#E2B76E]/10 space-y-2"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-[11px] font-medium text-[#E6D5B8]">
+                          <span className="text-[11px] font-medium text-[#E2B76E]">
                             Synchronized Script &amp; Scene Cues ({video.cues.length} lines)
                           </span>
                           <button
                             type="button"
                             data-testid={`download-srt-btn-${video.cut}`}
                             onClick={() => handleDownloadSrt(video)}
-                            className="text-[11px] text-[#B3C0B8] hover:text-[#F2ECE1] underline whitespace-nowrap shrink-0"
+                            className="text-[11px] text-[#A4AAB5] hover:text-[#F3EDE2] underline whitespace-nowrap shrink-0"
                           >
                             Download .SRT Captions
                           </button>
@@ -692,18 +694,18 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
                                   onClick={() => handleSeekCue(video.cut, effectiveStart)}
                                   className={
                                     isActive
-                                      ? 'w-full text-left p-2 rounded-lg bg-[#162F28] border border-[#E6D5B8]/55 transition-colors space-y-1'
-                                      : 'w-full text-left p-2 rounded-lg bg-[#0B1A16] border border-[#E6D5B8]/12 hover:border-[#E6D5B8]/30 transition-colors space-y-1'
+                                      ? 'w-full text-left p-2 rounded-lg bg-[#181B24] border border-[#E2B76E]/55 transition-colors space-y-1'
+                                      : 'w-full text-left p-2 rounded-lg bg-[#0D0F14] border border-[#E2B76E]/12 hover:border-[#E2B76E]/30 transition-colors space-y-1'
                                   }
                                 >
                                   <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono">
-                                    <span className="inline-flex items-center gap-1.5 text-[#E6D5B8] tabular-nums">
+                                    <span className="inline-flex items-center gap-1.5 text-[#E2B76E] tabular-nums">
                                       <Play className="w-2.5 h-2.5" aria-hidden="true" />
                                       <span>
                                         {formatCueTimestamp(cue.startSec)} –{' '}
                                         {formatCueTimestamp(cue.endSec)}
                                       </span>
-                                      <span className="text-[#B3C0B8]">· {cue.label}</span>
+                                      <span className="text-[#A4AAB5]">· {cue.label}</span>
                                     </span>
                                     {placement && (
                                       <span
@@ -715,7 +717,7 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
                                       </span>
                                     )}
                                   </div>
-                                  <p className="text-[11px] text-[#F2ECE1]/95 leading-snug">
+                                  <p className="text-[11px] text-[#F3EDE2]/95 leading-snug">
                                     {cue.text}
                                   </p>
                                 </button>
@@ -728,9 +730,9 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
                   </div>
 
                   {/* Recommended YouTube Title & Playlist */}
-                  <div className="pt-4 border-t border-[#E6D5B8]/12 space-y-1.5">
+                  <div className="pt-4 border-t border-[#E2B76E]/12 space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-medium text-[#E6D5B8]">
+                      <span className="text-xs font-medium text-[#E2B76E]">
                         Recommended Video Title &amp; Playlist
                       </span>
                       <CopyButton
@@ -738,11 +740,11 @@ export const GeneratedVideosStudio: React.FC<GeneratedVideosStudioProps> = ({
                         ariaLabel={`Copy recommended title for ${video.shortLabel}`}
                       />
                     </div>
-                    <p className="text-xs text-[#F2ECE1] leading-relaxed">
+                    <p className="text-xs text-[#F3EDE2] leading-relaxed">
                       {video.recommendedTitle}
                     </p>
-                    <p className="text-[11px] text-[#B3C0B8]">
-                      Playlist: <strong className="text-[#E6D5B8]">{video.recommendedPlaylist}</strong>
+                    <p className="text-[11px] text-[#A4AAB5]">
+                      Playlist: <strong className="text-[#E2B76E]">{video.recommendedPlaylist}</strong>
                     </p>
                   </div>
                 </div>

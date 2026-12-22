@@ -4,6 +4,7 @@ export type VideoCutId =
   | 'night-stalker'
   | 'centaur-warrunner'
   | 'pudge'
+  | 'enchantress'
   | 'slardar'
   | 'bristleback'
   | 'christmas'
@@ -102,6 +103,7 @@ export function createInitialVoiceStateMap<TFile = File>(): Record<
     'night-stalker': createDefaultCutVoiceState<TFile>(),
     'centaur-warrunner': createDefaultCutVoiceState<TFile>(),
     pudge: createDefaultCutVoiceState<TFile>(),
+    enchantress: createDefaultCutVoiceState<TFile>(),
     slardar: createDefaultCutVoiceState<TFile>(),
     bristleback: createDefaultCutVoiceState<TFile>(),
     christmas: createDefaultCutVoiceState<TFile>(),
@@ -234,6 +236,20 @@ export const CUT_SYNC_CONFIGS: Record<VideoCutId, CutSyncConfig> = {
       { id: 'p5', label: 'The Birds and the Blades', startSec: 33.6, maxEndSec: 42.15 },
       { id: 'p6', label: 'Something Darker', startSec: 42.6, maxEndSec: 52.25 },
       { id: 'p7', label: 'The Legend', startSec: 52.7, maxEndSec: 65.0 },
+    ],
+  },
+  enchantress: {
+    totalDurationSec: 68.5,
+    targetStartSec: 0.3,
+    targetEndSec: 67.3,
+    anchors: [
+      { id: 'e1', label: 'The Hook', startSec: 0.3, maxEndSec: 5.95 },
+      { id: 'e2', label: 'Aiushtha', startSec: 6.35, maxEndSec: 16.35 },
+      { id: 'e3', label: 'A World in Danger', startSec: 16.8, maxEndSec: 27.45 },
+      { id: 'e4', label: 'The Forgotten Creatures', startSec: 27.85, maxEndSec: 37.2 },
+      { id: 'e5', label: 'The One Who Listens', startSec: 37.6, maxEndSec: 46.15 },
+      { id: 'e6', label: 'More Than Innocence', startSec: 46.55, maxEndSec: 55.85 },
+      { id: 'e7', label: 'The Enchantress', startSec: 56.3, maxEndSec: 67.3 },
     ],
   },
   slardar: {

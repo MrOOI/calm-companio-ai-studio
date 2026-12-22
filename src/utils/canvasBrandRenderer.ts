@@ -1,7 +1,7 @@
 import { getJpegQualityLadder } from './channelKit';
 
-export type AvatarStyle = 'forest-emblem' | 'cabin-crest' | 'beige-minimal';
-export type WatermarkStyle = 'forest-badge' | 'transparent-beige';
+export type AvatarStyle = 'obsidian-crest' | 'bastion-scene' | 'gold-minimal';
+export type WatermarkStyle = 'obsidian-badge' | 'transparent-gold';
 export type ExportFormatPreference = 'auto' | 'jpg';
 
 export interface EncodedAsset {
@@ -38,12 +38,12 @@ export interface ThumbnailRenderOptions {
   bgImage?: HTMLImageElement | null;
 }
 
-const FOREST_DEEP = '#0D211C';
-const FOREST_MID = '#15342B';
-const WARM_BEIGE = '#E6D5B8';
-const WARM_CREAM = '#F4EFE6';
+const OBSIDIAN_DEEP = '#0A0B0E';
+const SLATE_MID = '#161922';
+const ANCIENT_GOLD = '#E2B76E';
+const PARCHMENT_IVORY = '#F3EDE2';
 
-function drawMoonCompanionSymbol(
+function drawMythosCrestSymbol(
   ctx: CanvasRenderingContext2D,
   cx: number,
   cy: number,
@@ -55,44 +55,30 @@ function drawMoonCompanionSymbol(
   ctx.translate(cx - 32 * scale, cy - 32 * scale);
   ctx.scale(scale, scale);
 
-  // Crescent moon path
+  // Outer Diamond Bastion
   ctx.beginPath();
-  ctx.moveTo(36.8, 11.5);
-  ctx.bezierCurveTo(25.2, 12.6, 16.2, 22.4, 16.2, 34.3);
-  ctx.bezierCurveTo(16.2, 46.9, 26.4, 57.1, 39, 57.1);
-  ctx.bezierCurveTo(45.8, 57.1, 51.9, 54.1, 56.1, 49.4);
-  ctx.bezierCurveTo(54.3, 50.1, 52.3, 50.5, 50.2, 50.5);
-  ctx.bezierCurveTo(38.7, 50.5, 29.4, 41.2, 29.4, 29.7);
-  ctx.bezierCurveTo(29.4, 21.8, 33.8, 14.9, 40.3, 11.4);
-  ctx.bezierCurveTo(39.2, 11.4, 38, 11.4, 36.8, 11.5);
+  ctx.moveTo(32, 6);
+  ctx.lineTo(58, 32);
+  ctx.lineTo(32, 58);
+  ctx.lineTo(6, 32);
   ctx.closePath();
 
   ctx.strokeStyle = color;
   ctx.lineWidth = lineWidth;
-  ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   ctx.stroke();
 
-  // Gentle companion 4-point star
+  // Inner Split River Cleave
   ctx.beginPath();
-  ctx.moveTo(46.5, 14);
-  ctx.lineTo(48.4, 19.6);
-  ctx.lineTo(54, 21.5);
-  ctx.lineTo(48.4, 23.4);
-  ctx.lineTo(46.5, 29);
-  ctx.lineTo(44.6, 23.4);
-  ctx.lineTo(39, 21.5);
-  ctx.lineTo(44.6, 19.6);
-  ctx.closePath();
-  ctx.fillStyle = color;
-  ctx.fill();
+  ctx.moveTo(17, 47);
+  ctx.lineTo(47, 17);
+  ctx.lineCap = 'round';
+  ctx.stroke();
 
-  // Secondary subtle companion star dot
-  ctx.beginPath();
-  ctx.arc(54.5, 33.5, 2.2, 0, Math.PI * 2);
+  // Twin Lore Relics
   ctx.fillStyle = color;
-  ctx.globalAlpha = 0.85;
-  ctx.fill();
+  ctx.fillRect(21, 21, 6, 6);
+  ctx.fillRect(37, 37, 6, 6);
 
   ctx.restore();
 }
@@ -144,31 +130,31 @@ export function renderAvatarCanvas(
 
   ctx.clearRect(0, 0, size, size);
 
-  if (options.style === 'cabin-crest' && options.bgImage) {
+  if (options.style === 'bastion-scene' && options.bgImage) {
     drawCoverImage(ctx, options.bgImage, size, size);
     const scrim = ctx.createRadialGradient(400, 400, 60, 400, 400, 480);
-    scrim.addColorStop(0, 'rgba(13, 33, 28, 0.72)');
-    scrim.addColorStop(1, 'rgba(9, 22, 18, 0.90)');
+    scrim.addColorStop(0, 'rgba(10, 11, 14, 0.72)');
+    scrim.addColorStop(1, 'rgba(6, 7, 9, 0.92)');
     ctx.fillStyle = scrim;
     ctx.fillRect(0, 0, size, size);
-  } else if (options.style === 'beige-minimal') {
+  } else if (options.style === 'gold-minimal') {
     const grad = ctx.createRadialGradient(400, 320, 40, 400, 400, 560);
-    grad.addColorStop(0, '#F5EFE4');
-    grad.addColorStop(1, '#DFCDAE');
+    grad.addColorStop(0, '#F3DEC0');
+    grad.addColorStop(1, '#CE9E53');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, size, size);
   } else {
     const grad = ctx.createRadialGradient(400, 320, 40, 400, 400, 560);
-    grad.addColorStop(0, FOREST_MID);
-    grad.addColorStop(1, '#081512');
+    grad.addColorStop(0, SLATE_MID);
+    grad.addColorStop(1, '#060709');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, size, size);
   }
 
-  const fg = options.style === 'beige-minimal' ? FOREST_DEEP : WARM_BEIGE;
-  const subFg = options.style === 'beige-minimal' ? '#24463C' : '#D2C4AB';
+  const fg = options.style === 'gold-minimal' ? OBSIDIAN_DEEP : ANCIENT_GOLD;
+  const subFg = options.style === 'gold-minimal' ? '#2B2112' : '#D5CBB8';
 
-  // Subtle concentric sanctuary ring inside circular safe zone
+  // Subtle concentric ring inside circular safe zone
   ctx.beginPath();
   ctx.arc(400, 400, 328, 0, Math.PI * 2);
   ctx.strokeStyle = fg;
@@ -177,24 +163,24 @@ export function renderAvatarCanvas(
   ctx.stroke();
   ctx.globalAlpha = 1;
 
-  // Crescent Moon + Companion Star Emblem
-  drawMoonCompanionSymbol(ctx, 400, 336, 4.3, fg, 2.8);
+  // Mythos Ancient Crest Emblem
+  drawMythosCrestSymbol(ctx, 400, 332, 4.3, fg, 2.8);
 
   // Wordmark underneath inside circular safe zone
-  const label = options.channelName.trim().toUpperCase() || 'CALM COMPANION';
+  const label = options.channelName.trim().toUpperCase() || 'DOTA MYTHOS';
   ctx.fillStyle = fg;
-  ctx.font = '500 42px "Plus Jakarta Sans", sans-serif';
+  ctx.font = '700 44px "Cinzel", Georgia, serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(label, 400, 528, 560);
+  ctx.fillText(label, 400, 526, 560);
 
   ctx.fillStyle = subFg;
-  ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('INNER PEACE', 400, 580, 420);
+  ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('DAILY LORE SHORTS', 400, 580, 440);
 
   if (options.showCropGuide) {
     ctx.save();
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.58)';
     ctx.beginPath();
     ctx.rect(0, 0, size, size);
     ctx.arc(400, 400, 396, 0, Math.PI * 2, true);
@@ -203,7 +189,7 @@ export function renderAvatarCanvas(
     ctx.beginPath();
     ctx.arc(400, 400, 396, 0, Math.PI * 2);
     ctx.setLineDash([12, 10]);
-    ctx.strokeStyle = WARM_BEIGE;
+    ctx.strokeStyle = ANCIENT_GOLD;
     ctx.lineWidth = 3;
     ctx.stroke();
     ctx.restore();
@@ -221,73 +207,69 @@ export function renderBannerCanvas(
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  // Base deep forest canvas
-  ctx.fillStyle = FOREST_DEEP;
+  ctx.fillStyle = OBSIDIAN_DEEP;
   ctx.fillRect(0, 0, width, height);
 
   if (options.bgImage) {
     drawCoverImage(ctx, options.bgImage, width, height);
   }
 
-  // Atmospheric gradient scrim so center safe-zone text has > 7:1 contrast
+  // Dark fantasy gradient scrim ensuring high contrast inside 1546x423 center band
   const verticalScrim = ctx.createLinearGradient(0, 0, 0, height);
-  verticalScrim.addColorStop(0, 'rgba(11, 26, 22, 0.72)');
-  verticalScrim.addColorStop(0.35, 'rgba(11, 26, 22, 0.42)');
-  verticalScrim.addColorStop(0.5, 'rgba(11, 26, 22, 0.52)');
-  verticalScrim.addColorStop(0.65, 'rgba(11, 26, 22, 0.42)');
-  verticalScrim.addColorStop(1, 'rgba(11, 26, 22, 0.80)');
+  verticalScrim.addColorStop(0, 'rgba(10, 11, 14, 0.78)');
+  verticalScrim.addColorStop(0.35, 'rgba(10, 11, 14, 0.45)');
+  verticalScrim.addColorStop(0.5, 'rgba(10, 11, 14, 0.58)');
+  verticalScrim.addColorStop(0.65, 'rgba(10, 11, 14, 0.45)');
+  verticalScrim.addColorStop(1, 'rgba(10, 11, 14, 0.85)');
   ctx.fillStyle = verticalScrim;
   ctx.fillRect(0, 0, width, height);
 
-  // Center radial soft spotlight behind typography (inside 1546x423 safe zone)
   const centerGlow = ctx.createRadialGradient(1280, 720, 80, 1280, 720, 760);
-  centerGlow.addColorStop(0, 'rgba(13, 33, 28, 0.78)');
-  centerGlow.addColorStop(1, 'rgba(13, 33, 28, 0)');
+  centerGlow.addColorStop(0, 'rgba(10, 11, 14, 0.82)');
+  centerGlow.addColorStop(1, 'rgba(10, 11, 14, 0)');
   ctx.fillStyle = centerGlow;
   ctx.fillRect(0, 0, width, height);
 
-  // Draw Safe-Zone Brand Lockup centered at (1280, 720) within 1546x423
-  drawMoonCompanionSymbol(ctx, 1280, 594, 1.55, WARM_BEIGE, 3.0);
+  // Center safe-zone lockup
+  drawMythosCrestSymbol(ctx, 1280, 594, 1.55, ANCIENT_GOLD, 3.0);
 
-  const name = (options.channelName.trim() || 'CALM COMPANION').toUpperCase();
-  ctx.fillStyle = WARM_CREAM;
-  ctx.font = '600 84px "Plus Jakarta Sans", sans-serif';
+  const name = (options.channelName.trim() || 'DOTA MYTHOS').toUpperCase();
+  ctx.fillStyle = PARCHMENT_IVORY;
+  ctx.font = '700 88px "Cinzel", Georgia, serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(name, 1280, 698, 1380);
 
-  const tagline = options.tagline.trim() || 'Your peaceful place to unwind.';
-  ctx.fillStyle = WARM_BEIGE;
-  ctx.font = '400 36px "Fraunces", Georgia, serif';
+  const tagline = options.tagline.trim() || 'The Dark History Behind Every Hero.';
+  ctx.fillStyle = ANCIENT_GOLD;
+  ctx.font = '500 34px "Plus Jakarta Sans", sans-serif';
   ctx.fillText(tagline, 1280, 774, 1340);
 
-  const pillars = options.pillars.trim() || 'SLEEP · RELAX · RECHARGE';
-  ctx.fillStyle = 'rgba(242, 236, 225, 0.85)';
-  ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText(pillars, 1280, 842, 1200);
+  const pillars =
+    options.pillars.trim() || 'DAILY LORE SHORTS · 32S SECRETS · CANONICAL DOTA 2';
+  ctx.fillStyle = 'rgba(243, 237, 226, 0.85)';
+  ctx.font = '500 22px "JetBrains Mono", monospace';
+  ctx.fillText(pillars, 1280, 842, 1240);
 
   if (options.showSafeZones) {
     ctx.save();
-    // Desktop crop band (2560 x 423 centered vertically: y = 508.5 to 931.5)
     const bandTop = (1440 - 423) / 2;
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
     ctx.fillRect(0, 0, width, bandTop);
     ctx.fillRect(0, bandTop + 423, width, bandTop);
 
-    ctx.strokeStyle = 'rgba(230, 213, 184, 0.55)';
+    ctx.strokeStyle = 'rgba(226, 183, 110, 0.55)';
     ctx.lineWidth = 3;
     ctx.setLineDash([16, 12]);
     ctx.strokeRect(2, bandTop, width - 4, 423);
 
-    // Mobile & All-Devices Safe Zone (1546 x 423 centered: x = 507 to 2053)
     const safeLeft = (2560 - 1546) / 2;
-    ctx.strokeStyle = WARM_BEIGE;
+    ctx.strokeStyle = ANCIENT_GOLD;
     ctx.lineWidth = 4;
     ctx.setLineDash([]);
     ctx.strokeRect(safeLeft, bandTop, 1546, 423);
 
-    // Safe Zone Labels
-    ctx.fillStyle = WARM_BEIGE;
+    ctx.fillStyle = ANCIENT_GOLD;
     ctx.font = '500 24px "JetBrains Mono", monospace';
     ctx.textAlign = 'left';
     ctx.fillText('SAFE AREA · ALL DEVICES (1546 × 423 px)', safeLeft + 18, bandTop + 30);
@@ -309,8 +291,7 @@ export function renderWatermarkCanvas(
 
   ctx.clearRect(0, 0, size, size);
 
-  if (options.style === 'forest-badge') {
-    // Rounded deep forest green badge with subtle warm beige border
+  if (options.style === 'obsidian-badge') {
     const r = 28;
     ctx.beginPath();
     ctx.moveTo(r, 4);
@@ -324,15 +305,15 @@ export function renderWatermarkCanvas(
     ctx.quadraticCurveTo(4, 4, r, 4);
     ctx.closePath();
 
-    ctx.fillStyle = FOREST_DEEP;
+    ctx.fillStyle = OBSIDIAN_DEEP;
     ctx.fill();
-    ctx.strokeStyle = 'rgba(230, 213, 184, 0.45)';
+    ctx.strokeStyle = 'rgba(226, 183, 110, 0.52)';
     ctx.lineWidth = 3;
     ctx.stroke();
 
-    drawMoonCompanionSymbol(ctx, 75, 75, 1.5, WARM_BEIGE, 3.4);
+    drawMythosCrestSymbol(ctx, 75, 75, 1.5, ANCIENT_GOLD, 3.4);
   } else {
-    drawMoonCompanionSymbol(ctx, 75, 75, 1.85, WARM_BEIGE, 3.4);
+    drawMythosCrestSymbol(ctx, 75, 75, 1.85, ANCIENT_GOLD, 3.4);
   }
 }
 
@@ -369,52 +350,48 @@ export function renderThumbnailCanvas(
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  ctx.fillStyle = FOREST_DEEP;
+  ctx.fillStyle = OBSIDIAN_DEEP;
   ctx.fillRect(0, 0, width, height);
 
   if (options.bgImage) {
     drawCoverImage(ctx, options.bgImage, width, height);
   }
 
-  // Left-and-bottom measured contrast scrim for crisp YouTube feed legibility
-  const scrimLeft = ctx.createLinearGradient(0, 0, width * 0.72, 0);
-  scrimLeft.addColorStop(0, 'rgba(9, 22, 18, 0.88)');
-  scrimLeft.addColorStop(0.55, 'rgba(9, 22, 18, 0.56)');
-  scrimLeft.addColorStop(1, 'rgba(9, 22, 18, 0.12)');
+  const scrimLeft = ctx.createLinearGradient(0, 0, width * 0.74, 0);
+  scrimLeft.addColorStop(0, 'rgba(8, 9, 12, 0.92)');
+  scrimLeft.addColorStop(0.55, 'rgba(8, 9, 12, 0.60)');
+  scrimLeft.addColorStop(1, 'rgba(8, 9, 12, 0.14)');
   ctx.fillStyle = scrimLeft;
   ctx.fillRect(0, 0, width, height);
 
   const scrimBottom = ctx.createLinearGradient(0, height * 0.45, 0, height);
-  scrimBottom.addColorStop(0, 'rgba(9, 22, 18, 0)');
-  scrimBottom.addColorStop(1, 'rgba(9, 22, 18, 0.82)');
+  scrimBottom.addColorStop(0, 'rgba(8, 9, 12, 0)');
+  scrimBottom.addColorStop(1, 'rgba(8, 9, 12, 0.86)');
   ctx.fillStyle = scrimBottom;
   ctx.fillRect(0, 0, width, height);
 
-  // Subtle top-left brand lockup
-  drawMoonCompanionSymbol(ctx, 84, 78, 0.72, WARM_BEIGE, 3.2);
-  ctx.fillStyle = WARM_BEIGE;
-  ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+  drawMythosCrestSymbol(ctx, 84, 78, 0.72, ANCIENT_GOLD, 3.2);
+  ctx.fillStyle = ANCIENT_GOLD;
+  ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillText(
-    (options.channelName.trim() || 'Calm Companion').toUpperCase(),
+    (options.channelName.trim() || 'Dota Mythos').toUpperCase(),
     120,
     80
   );
 
-  // Sub-label kicker
-  const sub = options.sublabel.trim() || '8 HOURS · NO MID-ROLL ADS';
-  ctx.fillStyle = WARM_BEIGE;
+  const sub = options.sublabel.trim() || 'DARK REEF · ONLY SURVIVOR';
+  ctx.fillStyle = ANCIENT_GOLD;
   ctx.font = '500 24px "JetBrains Mono", monospace';
   ctx.fillText(sub.toUpperCase(), 64, 412);
 
-  // Main Headline
-  ctx.fillStyle = WARM_CREAM;
-  ctx.font = '600 66px "Fraunces", Georgia, serif';
+  ctx.fillStyle = PARCHMENT_IVORY;
+  ctx.font = '700 64px "Cinzel", Georgia, serif';
   const lines = wrapTextLines(
     ctx,
-    options.headline.trim() || 'Quiet Snowfall & Inner Peace',
-    760
+    options.headline.trim() || '10,000 Locked In. Only 1 Escaped.',
+    780
   );
   lines.forEach((line, idx) => {
     ctx.fillText(line, 64, 486 + idx * 78);

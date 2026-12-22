@@ -223,6 +223,7 @@ test('generated lore scripts include ElevenLabs prompts and break cues matching 
     'night-stalker',
     'centaur-warrunner',
     'pudge',
+    'enchantress',
     'slardar',
     'bristleback',
   ] as const) {

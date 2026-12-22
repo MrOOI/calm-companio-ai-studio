@@ -12,17 +12,17 @@ import { ChannelViewPreview } from './components/ChannelViewPreview';
 import { BrandFilesStudio } from './components/BrandFilesStudio';
 import { GeneratedVideosStudio } from './components/GeneratedVideosStudio';
 import { StudioSettingsPanel } from './components/StudioSettingsPanel';
-import { UploadSeoChecklistPanel } from './components/UploadSeoChecklistPanel';
+import { GrowthHooksPanel } from './components/GrowthHooksPanel';
 import {
   CutVoiceState,
   VideoCutId,
   createInitialVoiceStateMap,
 } from './utils/voiceSync';
 
-type StudioTab = 'preview' | 'videos' | 'files' | 'settings' | 'seo';
+type StudioTab = 'preview' | 'growth' | 'videos' | 'files' | 'settings';
 
-const CONFIG_STORAGE_KEY = 'calm_companion_channel_config_v1';
-const CHECKLIST_STORAGE_KEY = 'calm_companion_checklist_v1';
+const CONFIG_STORAGE_KEY = 'dota_mythos_channel_config_v2';
+const CHECKLIST_STORAGE_KEY = 'dota_mythos_checklist_v2';
 
 function loadSavedConfig(): ChannelConfig {
   try {
@@ -79,7 +79,7 @@ export default function App() {
 
   const handleResetDefaults = () => {
     setConfig(DEFAULT_CHANNEL_CONFIG);
-    setToastMessage('Restored recommended Calm Companion settings.');
+    setToastMessage('Restored recommended Dota Mythos single-POV settings.');
     setTimeout(() => setToastMessage(''), 2500);
   };
 
@@ -89,25 +89,30 @@ export default function App() {
     );
   };
 
+  const handleSelectTab = (tab: StudioTab) => {
+    setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
   const handleExportGuide = () => {
     const doc = formatYouTubeSettingsDocument(config);
-    exportTextFile(doc, 'calm-companion-youtube-settings.txt');
-    setToastMessage('Downloaded calm-companion-youtube-settings.txt');
+    exportTextFile(doc, 'dota-mythos-youtube-settings.txt');
+    setToastMessage('Downloaded dota-mythos-youtube-settings.txt');
     setTimeout(() => setToastMessage(''), 2600);
   };
 
   const navItems: Array<{ id: StudioTab; label: string }> = [
     { id: 'preview', label: 'Channel View' },
+    { id: 'growth', label: 'Growth & Hooks' },
     { id: 'videos', label: 'Generated Videos' },
     { id: 'files', label: 'Brand Files' },
     { id: 'settings', label: 'Studio Settings' },
-    { id: 'seo', label: 'Upload & SEO' },
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B1A16] text-[#F2ECE1]">
+    <div className="min-h-screen flex flex-col bg-[#0A0B0E] text-[#F3EDE2]">
       {/* Strict 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-30 bg-[#0B1A16]/95 backdrop-blur-sm border-b border-[#E6D5B8]/12">
+      <header className="sticky top-0 z-30 bg-[#0A0B0E]/95 backdrop-blur-sm border-b border-[#E2B76E]/12">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <a
@@ -116,10 +121,10 @@ export default function App() {
               e.preventDefault();
               setActiveTab('preview');
             }}
-            className="inline-flex items-center gap-2.5 text-base sm:text-lg font-display font-medium tracking-tight text-[#F2ECE1] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E6D5B8]"
+            className="inline-flex items-center gap-2.5 text-base sm:text-lg font-display font-semibold tracking-wide text-[#F3EDE2] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E2B76E]"
           >
-            <BrandMark className="w-5 h-5 text-[#E6D5B8]" color="#E6D5B8" />
-            <span>Calm Companion</span>
+            <BrandMark className="w-5 h-5 text-[#E2B76E]" color="#E2B76E" />
+            <span>Dota Mythos</span>
           </a>
 
           {/* Zone 2: 5 Single-line Navigation Tabs */}
@@ -133,12 +138,12 @@ export default function App() {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setActiveTab(item.id)}
+                  onClick={() => handleSelectTab(item.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`py-1.5 text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E6D5B8] ${
+                  className={`py-1.5 text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E2B76E] ${
                     active
-                      ? 'border-[#E6D5B8] text-[#F2ECE1]'
-                      : 'border-transparent text-[#B3C0B8] hover:text-[#F2ECE1]'
+                      ? 'border-[#E2B76E] text-[#F3EDE2]'
+                      : 'border-transparent text-[#A4AAB5] hover:text-[#F3EDE2]'
                   }`}
                 >
                   {item.label}
@@ -152,7 +157,7 @@ export default function App() {
             <button
               type="button"
               onClick={handleExportGuide}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[#E6D5B8] text-[#0B1A16] hover:bg-[#F2ECE1] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6D5B8]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[#E2B76E] text-[#0A0B0E] hover:bg-[#F3EDE2] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E2B76E]"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Export Kit</span>
@@ -163,7 +168,7 @@ export default function App() {
         {/* Mobile Secondary Navigation Row */}
         <nav
           aria-label="Mobile studio sections"
-          className="md:hidden border-t border-[#E6D5B8]/10 px-4 py-2 flex items-center gap-4 overflow-x-auto"
+          className="md:hidden border-t border-[#E2B76E]/10 px-4 py-2 flex items-center gap-4 overflow-x-auto"
         >
           {navItems.map((item) => {
             const active = activeTab === item.id;
@@ -171,12 +176,12 @@ export default function App() {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => handleSelectTab(item.id)}
                 aria-current={active ? 'page' : undefined}
                 className={`py-1 text-xs font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'border-[#E6D5B8] text-[#F2ECE1]'
-                    : 'border-transparent text-[#B3C0B8]'
+                    ? 'border-[#E2B76E] text-[#F3EDE2]'
+                    : 'border-transparent text-[#A4AAB5]'
                 }`}
               >
                 {item.label}
@@ -192,7 +197,7 @@ export default function App() {
           <div
             role="status"
             aria-live="polite"
-            className="mb-6 px-4 py-3 rounded-lg bg-[#142B24] border border-[#E6D5B8]/30 text-xs font-medium text-[#E6D5B8]"
+            className="mb-6 px-4 py-3 rounded-lg bg-[#12141A] border border-[#E2B76E]/30 text-xs font-medium text-[#E2B76E]"
           >
             {toastMessage}
           </div>
@@ -201,7 +206,16 @@ export default function App() {
         {activeTab === 'preview' && (
           <ChannelViewPreview
             config={config}
-            onNavigateTab={(tab) => setActiveTab(tab)}
+            onNavigateTab={(tab) => handleSelectTab(tab)}
+          />
+        )}
+
+        {activeTab === 'growth' && (
+          <GrowthHooksPanel
+            config={config}
+            checkedIds={checkedIds}
+            onUpdateConfig={handleUpdateConfig}
+            onToggleCheck={handleToggleCheck}
           />
         )}
 
@@ -232,21 +246,12 @@ export default function App() {
             onExportGuide={handleExportGuide}
           />
         )}
-
-        {activeTab === 'seo' && (
-          <UploadSeoChecklistPanel
-            config={config}
-            checkedIds={checkedIds}
-            onUpdateConfig={handleUpdateConfig}
-            onToggleCheck={handleToggleCheck}
-          />
-        )}
       </main>
 
       {/* Quiet Editorial Footer */}
-      <footer className="border-t border-[#E6D5B8]/12 py-6 px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#B3C0B8]">
-          <p>Calm Companion · Your peaceful place to unwind · Sleep · Relax · Recharge</p>
+      <footer className="border-t border-[#E2B76E]/12 py-6 px-4 sm:px-8">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#A4AAB5]">
+          <p>Dota Mythos · The Dark History Behind Every Hero · Daily 32s Lore Shorts</p>
           <div className="flex items-center gap-5">
             {navItems.map((item) => (
               <button
@@ -256,7 +261,7 @@ export default function App() {
                   setActiveTab(item.id);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="hover:text-[#F2ECE1] transition-colors whitespace-nowrap"
+                className="hover:text-[#F3EDE2] transition-colors whitespace-nowrap"
               >
                 {item.label}
               </button>
