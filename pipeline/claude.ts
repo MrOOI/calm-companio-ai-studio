@@ -1,11 +1,11 @@
 import { spawn } from 'node:child_process';
 
 /** Runs Claude Code non-interactively with your own login. The prompt goes through stdin. */
-export function askClaude(prompt: string, opts: { cwd: string; readFiles?: boolean }): Promise<string> {
+export function askClaude(prompt: string, opts: { cwd: string; readFiles?: boolean; model?: 'sonnet' | 'opus' }): Promise<string> {
   // A fixed command string: nothing from the prompt or the web reaches the shell.
   const tools = opts.readFiles ? '--tools Read --allowedTools Read' : '--tools ""';
   return new Promise((resolve, reject) => {
-    const child = spawn(`claude -p --model sonnet --output-format json ${tools}`, {
+    const child = spawn(`claude -p --model ${opts.model ?? 'sonnet'} --output-format json ${tools}`, {
       cwd: opts.cwd,
       shell: true,
       timeout: 5 * 60_000,

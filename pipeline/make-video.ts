@@ -1,82 +1,25 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { HERO_LORE_SEEDS, HOOK_ARCHETYPES, type HookArchetypeId, type LoreHeroId } from '../src/utils/viralGrowthKit';
-import { HEROES, LENGTH, ROOT, VIDEOS_DIR } from './config';
+import { LENGTH } from './config';
+import { buildProfile, fetchHeroes, fetchLore, findHero, hasEnoughLore, orderHeroes } from './heroes';
+import { chooseHook } from './hooks';
 import { makeImages, sceneImage } from './images';
+import { type Job, STATS_FILE, type Stats, channelMemory, createJob, failures, listJobs, readJson, writeJson } from './jobs';
 import { checkVideo, renderVideo } from './render';
-import { fetchOfficialLore, writeScript } from './script';
-import { pickNextTopic } from './topics';
-import type { Topic, VideoScript } from './types';
+import { writeScript } from './script';
+import type { HeroProfile, Hook, VideoScript } from './types';
 import { type Alignment, buildTimeline, recordVoice } from './voice';
 
-const STEPS = ['script', 'voice', 'images', 'render'] as const;
+const STEPS = ['hook', 'script', 'voice', 'images', 'render'] as const;
 type Step = (typeof STEPS)[number];
 
 const USAGE = `Usage:
-  npm run make-video                   next unused idea
-  npm run make-video pudge             next unused idea for one hero
-  npm run make-video pudge blindspot   one exact idea
-  npm run make-video redo images       latest video again, from: ${STEPS.join(', ')}
+  npm run make-video                 next hero: fewest videos first, then most played
+  npm run make-video juggernaut      one hero, with a new hook each time
+  npm run make-video redo images     latest video again, from: ${STEPS.join(', ')}
+  npm run make-video redo images sniper 3     only scene 3 of the latest Sniper video
 
-Heroes: ${Object.keys(HERO_LORE_SEEDS).join(', ')}
-Angles: ${HOOK_ARCHETYPES.map((a) => a.id).join(', ')}
 A failed run continues where it stopped.`;
-
-const readJson = <T>(file: string) => JSON.parse(fs.readFileSync(file, 'utf8')) as T;
-const writeJson = (file: string, data: unknown) => fs.writeFileSync(file, JSON.stringify(data, null, 2));
-
-interface Job { dir: string; topic: Topic; done: boolean }
-
-function listJobs(): Job[] {
-  if (!fs.existsSync(VIDEOS_DIR)) return [];
-  return fs
-    .readdirSync(VIDEOS_DIR)
-    .map((name) => path.join(VIDEOS_DIR, name))
-    .filter((dir) => fs.existsSync(path.join(dir, 'topic.json')))
-    .map((dir) => ({
-      dir,
-      topic: readJson<Topic>(path.join(dir, 'topic.json')),
-      done: fs.existsSync(path.join(dir, 'report.json')),
-    }))
-    .sort((a, b) => fs.statSync(path.join(a.dir, 'topic.json')).mtimeMs - fs.statSync(path.join(b.dir, 'topic.json')).mtimeMs);
-}
-
-function clearFrom(step: Step, dir: string) {
-  const files = fs.readdirSync(dir);
-  const remove = (match: (f: string) => boolean) => files.filter(match).forEach((f) => fs.rmSync(path.join(dir, f), { force: true }));
-  remove((f) => ['report.json', 'video.mp4'].includes(f));
-  if (step === 'script') remove((f) => f === 'script.json');
-  if (step === 'script' || step === 'voice') remove((f) => ['voice.mp3', 'voice.json'].includes(f));
-  if (step === 'script' || step === 'images') remove((f) => f === 'images.json' || /^scene-\d+\.jpg$/.test(f));
-}
-
-function chooseJob(args: string[]): Job {
-  const jobs = listJobs();
-  const redoAt = args.indexOf('redo');
-  if (redoAt >= 0) {
-    const step = args[redoAt + 1] as Step;
-    const [hero, angle] = args.filter((_, i) => i !== redoAt && i !== redoAt + 1);
-    const job = jobs.filter((j) => (!hero || j.topic.hero === hero) && (!angle || j.topic.angle === angle)).at(-1);
-    if (!STEPS.includes(step) || !job) throw new Error(`Nothing to redo.\n\n${USAGE}`);
-    clearFrom(step, job.dir);
-    return { ...job, done: false };
-  }
-
-  const [hero, angle] = args as [LoreHeroId?, HookArchetypeId?];
-  if ((hero && !HEROES[hero]) || (angle && !HOOK_ARCHETYPES.some((a) => a.id === angle))) throw new Error(USAGE);
-  const unfinished = jobs.find((j) => !j.done && (!hero || j.topic.hero === hero) && (!angle || j.topic.angle === angle));
-  if (unfinished) return unfinished;
-
-  const topic = hero && angle ? { hero, angle } : pickNextTopic(jobs.map((j) => j.topic), hero);
-  if (!topic) throw new Error('No unused ideas left. Add more in src/utils/viralGrowthKit.ts, or add a hero reference image.');
-  if (jobs.some((j) => j.topic.hero === topic.hero && j.topic.angle === topic.angle)) {
-    throw new Error('That idea already has a video. Use redo to make it again.');
-  }
-  const dir = path.join(VIDEOS_DIR, `${new Date().toISOString().slice(0, 10)}-${topic.hero}-${topic.angle}`);
-  fs.mkdirSync(dir, { recursive: true });
-  writeJson(path.join(dir, 'topic.json'), topic);
-  return { dir, topic, done: false };
-}
 
 /** Runs a step only when its result file is missing, so nothing is paid for twice. */
 async function step<T>(label: string, file: string, work: () => Promise<T>): Promise<T> {
@@ -84,7 +27,6 @@ async function step<T>(label: string, file: string, work: () => Promise<T>): Pro
     console.log(`✓ ${label} (already done)`);
     return readJson<T>(file);
   }
-  console.log(`… ${label}`);
   const started = Date.now();
   const result = await work();
   writeJson(file, result);
@@ -92,33 +34,95 @@ async function step<T>(label: string, file: string, work: () => Promise<T>): Pro
   return result;
 }
 
-async function main() {
-  const args = process.argv.slice(2);
-  if (args.includes('help')) return console.log(USAGE);
-  const { dir, topic } = chooseJob(args);
-  const heroName = HERO_LORE_SEEDS[topic.hero].name;
-  const at = (file: string) => path.join(dir, file);
-  console.log(`\n${heroName} / ${topic.angle}\n${path.relative(ROOT, dir)}\n`);
-
-  const script = await step<VideoScript>('Script and lore check', at('script.json'), async () =>
-    writeScript(topic, await fetchOfficialLore(topic), dir)
-  );
-  const alignment = await step<Alignment>('Voice', at('voice.json'), () => recordVoice(script, at('voice.mp3')));
-  const imageProblems = await step<string[]>('Images and review', at('images.json'), () => makeImages(script, topic, dir));
-
-  const timeline = buildTimeline(script, alignment);
-  const report = await step('Edit and final check', at('report.json'), async () => {
-    await renderVideo(script, timeline, heroName, dir);
-    const check = await checkVideo(dir, timeline, LENGTH);
-    fs.copyFileSync(at(sceneImage(0)), at('thumbnail.jpg'));
-    return { ...check, problems: [...imageProblems, ...check.problems], tempo: timeline.tempo };
-  });
-
-  console.log(`\n${script.title}\n${at('video.mp4')}\n${report.seconds.toFixed(1)}s, ${report.lufs} LUFS`);
-  if (report.problems.length) console.log(`\nPlease look at:\n- ${report.problems.join('\n- ')}`);
+/** Runs independent steps together. Waits for all, so a paid result is saved even if the other step fails. */
+async function together<A, B>(a: Promise<A>, b: Promise<B>): Promise<[A, B]> {
+  await Promise.allSettled([a, b]);
+  return [await a, await b];
 }
 
-main().catch((err) => {
-  console.error(`\n${err instanceof Error ? err.message : err}`);
-  process.exit(1);
-});
+export async function makeVideo(job: Job): Promise<void> {
+  const { dir, topic } = job;
+  const at = (file: string) => path.join(dir, file);
+  console.log(`\n${topic.hero}\n${dir}\n`);
+  try {
+    const earlier = listJobs().filter((j) => j.dir !== dir);
+    const stats = fs.existsSync(STATS_FILE) ? readJson<Stats>(STATS_FILE) : {};
+    const [profile, hook] = await together(
+      step<HeroProfile>('Hero story and design', at('profile.json'), () => buildProfile(topic, dir)),
+      step<Hook>('Hook contest', at('hook.json'), async () =>
+        chooseHook(topic, await fetchLore(topic.heroId), channelMemory(earlier, stats), dir)
+      )
+    );
+    console.log(`  "${hook.spoken}" (${hook.score}/10)`);
+    const script = await step<VideoScript>('Script and lore check', at('script.json'), () => writeScript(topic, profile, hook, dir));
+    const [alignment, imageProblems] = await together(
+      step<Alignment>('Voice', at('voice.json'), () => recordVoice(script, at('voice.mp3'))),
+      step<string[]>('Images and review', at('images.json'), () => makeImages(script, profile, dir))
+    );
+    const timeline = buildTimeline(script, alignment);
+    const report = await step('Edit and final check', at('report.json'), async () => {
+      await renderVideo(script, timeline, topic.hero, dir);
+      const check = await checkVideo(dir, timeline, LENGTH);
+      fs.copyFileSync(at(sceneImage(0)), at('thumbnail.jpg'));
+      return { ...check, problems: [...imageProblems, ...check.problems], tempo: timeline.tempo };
+    });
+    fs.rmSync(at('error.json'), { force: true });
+    console.log(`\n${script.title}\n${at('video.mp4')}\n${report.seconds.toFixed(1)}s, ${report.lufs} LUFS`);
+    if (report.problems.length) console.log(`\nPlease look at:\n- ${report.problems.join('\n- ')}`);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    writeJson(at('error.json'), { count: failures(dir) + 1, message });
+    throw err;
+  }
+}
+
+/** An unfinished video first, otherwise a new one for the next hero. */
+export async function nextJob(query?: string): Promise<Job> {
+  const jobs = listJobs();
+  const unfinished = jobs.filter((j) => j.status === 'unfinished');
+  if (!query && unfinished.length) return unfinished[0];
+
+  const heroes = await fetchHeroes();
+  const candidates = query ? [findHero(heroes, query)] : orderHeroes(heroes, jobs.map((j) => j.topic));
+  const started = unfinished.find((j) => j.topic.heroId === candidates[0].id);
+  if (started) return started;
+  for (const hero of candidates) {
+    if (hasEnoughLore(await fetchLore(hero.id))) return createJob({ heroId: hero.id, hero: hero.name, slug: hero.slug });
+    console.log(`Skipping ${hero.name}: the official story is too short.`);
+  }
+  throw new Error('No hero has enough official story for a video.');
+}
+
+function redo(step: Step, query?: string, scene?: string): Job {
+  const q = query?.toLowerCase() ?? '';
+  const job = listJobs().filter((j) => j.name.includes(q) || j.topic.hero.toLowerCase().includes(q)).at(-1);
+  if (!STEPS.includes(step) || !job || (scene && (step !== 'images' || !fs.existsSync(path.join(job.dir, sceneImage(Number(scene) - 1)))))) {
+    throw new Error(USAGE);
+  }
+  if (job.status === 'uploaded') throw new Error('That video is already uploaded. Make a new one instead.');
+  const from = STEPS.indexOf(step);
+  const files = fs.readdirSync(job.dir);
+  const remove = (match: (f: string) => boolean) => files.filter(match).forEach((f) => fs.rmSync(path.join(job.dir, f), { force: true }));
+  remove((f) => ['report.json', 'video.mp4', 'rejected.json', 'error.json'].includes(f));
+  if (from === 0) remove((f) => f === 'hook.json');
+  if (from <= 1) remove((f) => f === 'script.json');
+  if (from <= 2) remove((f) => ['voice.mp3', 'voice.json'].includes(f));
+  if (from <= 1 || step === 'images') {
+    remove((f) => f === 'images.json' || (scene ? f === sceneImage(Number(scene) - 1) : /^scene-\d+\.jpg$/.test(f)));
+  }
+  return job;
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  if (args[0] === 'help') return console.log(USAGE);
+  const job = args[0] === 'redo' ? redo(args[1] as Step, args[2], args[3]) : await nextJob(args.join(' ') || undefined);
+  await makeVideo(job);
+}
+
+if (/make-video\.ts$/.test(process.argv[1] ?? '')) {
+  main().catch((err) => {
+    console.error(`\n${err instanceof Error ? err.message : err}`);
+    process.exitCode = 1;
+  });
+}

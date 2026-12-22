@@ -1,26 +1,7 @@
-import { HERO_LORE_SEEDS, HOOK_ARCHETYPES } from '../src/utils/viralGrowthKit';
 import { askClaude, parseJsonReply } from './claude';
-import { HEROES } from './config';
-import type { Topic, VideoScript } from './types';
+import type { HeroProfile, Hook, Topic, VideoScript } from './types';
 
 const WORDS = { min: 66, max: 84, perScene: 14 };
-
-/** Official biography from dota2.com: the only accepted source of facts. */
-export async function fetchOfficialLore(topic: Topic): Promise<string> {
-  const { dotaId } = HEROES[topic.hero];
-  const res = await fetch(`https://www.dota2.com/datafeed/herodata?language=english&hero_id=${dotaId}`, {
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!res.ok) throw new Error(`dota2.com returned ${res.status} for the hero biography`);
-  const data = (await res.json()) as {
-    result: { data: { heroes: Array<{ name_loc: string; bio_loc: string }> } };
-  };
-  const hero = data.result.data.heroes[0];
-  if (hero?.name_loc !== HERO_LORE_SEEDS[topic.hero].name) {
-    throw new Error(`Hero id ${dotaId} is "${hero?.name_loc}", expected ${HERO_LORE_SEEDS[topic.hero].name}`);
-  }
-  return hero.bio_loc.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-}
 
 const countWords = (text: string) => text.split(/\s+/).filter(Boolean).length;
 
@@ -80,42 +61,39 @@ Reply with JSON only: {"issues": ["..."]}. Use an empty list if everything is su
   return issues;
 }
 
-export async function writeScript(topic: Topic, lore: string, cwd: string): Promise<VideoScript> {
-  const seed = HERO_LORE_SEEDS[topic.hero];
-  const angle = seed.hookAngles[topic.angle];
-  const archetype = HOOK_ARCHETYPES.find((a) => a.id === topic.angle)!;
-  const visual = HEROES[topic.hero];
-
+export async function writeScript(topic: Topic, profile: HeroProfile, hook: Hook, cwd: string): Promise<VideoScript> {
+  const { lore, palette } = profile;
   const brief = `You write 32-second YouTube Shorts for "Dota Mythos", a dark-fantasy lore channel with one grave, restrained narrator.
 
-HERO: ${seed.name}, ${seed.titleAlias}
+HERO: ${topic.hero}
 OFFICIAL BIOGRAPHY (the only source of facts):
 ${lore}
 
-ANGLE: ${archetype.label}. Formula: ${archetype.formula}
-ROUGH IDEA (its facts may be invented; keep only what the biography supports):
-"${angle.spokenHook}" / on screen: "${angle.onScreenWords}" / title: "${angle.shortTitle}"
+THE HOOK, already chosen. Scene 1 says it word for word: "${hook.spoken}"
+On screen: "${hook.onScreen}"
+The question it opens: ${hook.promise}
+Keep that question open until the reveal, then answer it. Every scene must add a new fact or raise the stakes; cut anything a viewer could skip.
 
 STRUCTURE, 7 or 8 scenes, ${WORDS.min}-${WORDS.max} spoken words in total (aim for 75):
-- Scene 1: the hook, at most 10 words, an immediate contradiction or secret. Do not name the hero.
+- Scene 1: the hook, unchanged.
 - Scenes 2-4: three quick escalations.
 - Scenes 5-6: the dark turning point.
 - Last 1-2 scenes: name the hero, then end on a line that flows naturally back into scene 1 when the video loops.
-No scene may have more than ${WORDS.perScene} words. Never name the hero in the first half. Short, plain, spoken sentences that sound human. Concrete images over adjectives. No "but little did they know", no "not X, but Y" patterns, no clickbait lies, no markup, no numerals.
+No scene may have more than ${WORDS.perScene} words. Never name the hero in the first half. Someone who has never played Dota must be able to follow. Short, plain, spoken sentences that sound human. Concrete images over adjectives. No "but little did they know", no "not X, but Y" patterns, no clickbait lies, no markup, no numerals.
 
-IMAGES: for each scene, one vivid shot in 25-45 words: subject, action, framing (vary extreme close-up, wide, low angle, from behind, silhouette), setting, light. Palette: ${visual.palette}. Each shot must be a different composition and must show what the narration says. Hint at horror through shadow and objects: no gore, organs, severed parts or visible corpses. No text in the picture. Do not describe the hero's looks; just call them "the hero" and set showsHero to true. Scenes without the hero: showsHero false and do not mention them. Before the name reveal, show the hero only from behind, in silhouette or as a detail. Use the hero in 3-5 scenes. Scene 1 and the last scene should share a similar setting and light, for the loop.
+IMAGES: for each scene, one vivid shot in 25-45 words: subject, action, framing (vary extreme close-up, wide, low angle, from behind, silhouette), setting, light. Palette: ${palette}. Each shot must be a different composition and must show what the narration says. Hint at horror through shadow and objects: no gore, organs, severed parts or visible corpses. No text in the picture. Do not describe the hero's looks; just call them "the hero" and set showsHero to true. Scenes without the hero: showsHero false and do not mention them. Before the name reveal, show the hero only from behind, in silhouette or as a detail. Use the hero in 3-5 scenes. Scene 1 and the last scene should share a similar setting and light, for the loop.
 
 Reply with JSON only:
-{"title": "under 70 characters, ends with #shorts", "description": "2-3 sentences, then a line of 3 hashtags", "tags": ["8-12 search tags"], "pinnedComment": "a question that invites replies", "hookText": "2-4 words shown big on screen", "scenes": [{"narration": "...", "image": "...", "showsHero": false}]}`;
+{"title": "under 70 characters, ends with #shorts", "description": "2-3 sentences, then a line of 3 hashtags", "tags": ["8-12 search tags"], "pinnedComment": "a question about this story's dilemma that people will argue about", "hookText": "2-4 words shown big on screen", "scenes": [{"narration": "...", "image": "...", "showsHero": false}]}`;
 
   let feedback = '';
   for (let attempt = 1; attempt <= 4; attempt++) {
-    const script = parseJsonReply<VideoScript>(await askClaude(brief + feedback, { cwd }));
-    let problems = findScriptProblems(script, seed.name);
+    const script = parseJsonReply<VideoScript>(await askClaude(brief + feedback, { cwd, model: 'opus' }));
+    let problems = findScriptProblems(script, topic.hero);
     if (!problems.length) problems = await checkLore(script, lore, cwd);
     if (!problems.length) return script;
     console.log(`   attempt ${attempt} needs changes: ${problems.join(' | ')}`);
     feedback = `\n\nYOUR PREVIOUS DRAFT:\n${JSON.stringify(script)}\n\nFIX THESE PROBLEMS, keep what works:\n- ${problems.join('\n- ')}`;
   }
-  throw new Error('No script passed the checks after 4 attempts. Run again, or try another angle.');
+  throw new Error('No script passed the checks after 4 attempts. Run again.');
 }

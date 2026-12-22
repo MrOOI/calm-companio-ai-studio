@@ -12,7 +12,10 @@
     "lint": "tsc --noEmit",
     "test": "tsx --test src/utils/*.test.ts pipeline/*.test.ts",
     "make-video": "tsx pipeline/make-video.ts",
-    "youtube": "tsx pipeline/publish.ts"
+    "youtube": "tsx pipeline/publish.ts",
+    "daily": "tsx pipeline/daily.ts",
+    "review": "tsx pipeline/review.ts",
+    "schedule": "powershell -NoProfile -ExecutionPolicy Bypass -File pipeline/schedule.ps1"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

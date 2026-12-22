@@ -3,7 +3,7 @@ import path from 'node:path';
 import readline from 'node:readline/promises';
 import { VIDEOS_DIR } from './config';
 import type { VideoScript } from './types';
-import { type Visibility, buildMetadata, connect, login, readRecord, uploadVideo } from './youtube';
+import { type Visibility, buildMetadata, connect, isUploaded, login, readRecord, uploadVideo } from './youtube';
 
 const USAGE = `Usage:
   npm run youtube login                      sign in once
@@ -48,7 +48,7 @@ async function upload(name: string | undefined, flags: string[]) {
   }
   const dir = path.join(VIDEOS_DIR, matches[0]);
   const existing = readRecord(dir);
-  if (existing.videoId) throw new Error(`Already uploaded: https://youtu.be/${existing.videoId}`);
+  if (isUploaded(existing)) throw new Error('This video is already uploaded.');
 
   const script = JSON.parse(fs.readFileSync(path.join(dir, 'script.json'), 'utf8')) as VideoScript;
   const report = JSON.parse(fs.readFileSync(path.join(dir, 'report.json'), 'utf8')) as { seconds: number; problems: string[] };
@@ -86,7 +86,7 @@ async function main() {
   } else if (command === 'list') {
     for (const n of finishedVideos()) {
       const r = readRecord(path.join(VIDEOS_DIR, n));
-      console.log(`${n}  ${r.videoId ? `https://youtu.be/${r.videoId} (${r.privacy})` : r.session ? 'upload unfinished' : 'not uploaded'}`);
+      console.log(`${n}  ${r.videoId ? `https://youtu.be/${r.videoId} (${r.privacy})` : r.byHand ? 'uploaded by hand' : r.session ? 'upload unfinished' : 'not uploaded'}`);
     }
   } else if (command === 'upload') {
     await upload(name, flags);

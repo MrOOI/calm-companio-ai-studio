@@ -1,6 +1,11 @@
-import type { HookArchetypeId, LoreHeroId } from '../src/utils/viralGrowthKit';
+export interface Topic { heroId: number; hero: string; slug: string; createdAt: string }
 
-export interface Topic { hero: LoreHeroId; angle: HookArchetypeId }
+export interface HeroProfile { lore: string; look: string; palette: string }
+
+export interface Hook { style: string; spoken: string; onScreen: string; promise: string; score: number; why: string }
+
+/** What earlier videos teach the next one. */
+export interface ChannelMemory { recent: string[]; results: string[]; rejections: string[] }
 
 export interface SceneScript {
   narration: string;

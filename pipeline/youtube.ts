@@ -164,6 +164,8 @@ export interface UploadRecord {
   privacy?: string;
   publishAt?: string;
   uploadedAt?: string;
+  /** The owner uploaded it in YouTube Studio, so the id is unknown. */
+  byHand?: boolean;
   /** Present while an upload is unfinished. */
   session?: { uri: string; size: number; metadata: string };
 }
@@ -176,8 +178,34 @@ export function readRecord(dir: string): UploadRecord {
   return fs.existsSync(recordFile(dir)) ? (JSON.parse(fs.readFileSync(recordFile(dir), 'utf8')) as UploadRecord) : {};
 }
 
+export const isUploaded = (record: UploadRecord) => Boolean(record.videoId || record.byHand);
+
 const saveRecord = (dir: string, record: UploadRecord) =>
   fs.writeFileSync(recordFile(dir), JSON.stringify(record, null, 2));
+
+export const markUploadedByHand = (dir: string) => saveRecord(dir, { byHand: true, uploadedAt: new Date().toISOString() });
+
+export async function fetchStats(accessToken: string, ids: string[]) {
+  const stats: Record<string, { views: number; likes: number; publishedAt: string }> = {};
+  for (let i = 0; i < ids.length; i += 50) {
+    const res = await fetch(
+      `https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${ids.slice(i, i + 50).join(',')}`,
+      { headers: { Authorization: `Bearer ${accessToken}` }, signal: AbortSignal.timeout(30_000) }
+    );
+    if (!res.ok) throw new Error(`YouTube returned ${res.status}`);
+    const data = (await res.json()) as {
+      items?: Array<{ id: string; snippet: { publishedAt: string }; statistics?: { viewCount?: string; likeCount?: string } }>;
+    };
+    for (const v of data.items ?? []) {
+      stats[v.id] = {
+        views: Number(v.statistics?.viewCount ?? 0),
+        likes: Number(v.statistics?.likeCount ?? 0),
+        publishedAt: v.snippet.publishedAt,
+      };
+    }
+  }
+  return stats;
+}
 
 /** Uploads once. An interrupted upload continues in the same session, so it cannot create a second video. */
 export async function uploadVideo(
@@ -187,7 +215,7 @@ export async function uploadVideo(
   opts: { uploadUrl?: string; retryMs?: number } = {}
 ): Promise<UploadRecord> {
   const record = readRecord(dir);
-  if (record.videoId) throw new Error(`Already uploaded: https://youtu.be/${record.videoId}`);
+  if (isUploaded(record)) throw new Error(`Already uploaded${record.videoId ? `: https://youtu.be/${record.videoId}` : ' by hand'}.`);
   const file = fs.readFileSync(path.join(dir, 'video.mp4'));
   const auth = { Authorization: `Bearer ${accessToken}` };
   const body = JSON.stringify(metadata);

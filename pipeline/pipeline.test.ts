@@ -1,12 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HOOK_ARCHETYPES } from '../src/utils/viralGrowthKit';
 import { buildAss, groupWords } from './captions';
 import { parseJsonReply } from './claude';
 import { planShots } from './render';
 import { findScriptProblems } from './script';
-import { pickNextTopic } from './topics';
-import type { Topic, VideoScript } from './types';
+import type { VideoScript } from './types';
 import { buildTimeline } from './voice';
 
 const makeScript = (narrations: string[]): VideoScript => ({
@@ -57,19 +55,6 @@ test('script rules catch an early reveal, a wrong length and missing fields', ()
   const long = findScriptProblems(makeScript(['a', Array(15).fill('word').join(' ')]), 'Pudge');
   assert.ok(long.some((p) => p.startsWith('Scene 2 is over')));
   assert.equal(findScriptProblems({ title: 'x' } as VideoScript, 'Pudge').length, 1);
-});
-
-test('topics rotate heroes, skip used ideas and skip heroes without a reference', () => {
-  const used: Topic[] = [];
-  for (;;) {
-    const next = pickNextTopic(used);
-    if (!next) break;
-    assert.ok(!used.some((t) => t.hero === next.hero && t.angle === next.angle));
-    used.push(next);
-  }
-  assert.equal(used.length, 6 * HOOK_ARCHETYPES.length);
-  assert.equal(new Set(used.slice(0, 6).map((t) => t.hero)).size, 6);
-  assert.equal(pickNextTopic([], 'bristleback'), null);
 });
 
 test('JSON is found inside a wrapped reply', () => {
