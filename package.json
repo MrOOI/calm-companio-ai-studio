@@ -15,6 +15,8 @@
     "youtube": "tsx pipeline/publish.ts",
     "daily": "tsx pipeline/daily.ts",
     "review": "tsx pipeline/review.ts",
+    "channel": "tsx pipeline/channel.ts",
+    "check": "tsx pipeline/check.ts",
     "schedule": "powershell -NoProfile -ExecutionPolicy Bypass -File pipeline/schedule.ps1"
   },
   "dependencies": {

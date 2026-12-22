@@ -8,10 +8,12 @@ import { ROOT, requireEnv } from './config';
 import type { VideoScript } from './types';
 
 /** Covered by the ".env*" rule in .gitignore. */
-const TOKEN_FILE = path.join(ROOT, '.env.youtube-token.json');
+export const TOKEN_FILE = path.join(ROOT, '.env.youtube-token.json');
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const UPLOAD_URL = 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status';
-const SCOPES = ['https://www.googleapis.com/auth/youtube.upload', 'https://www.googleapis.com/auth/youtube.readonly'];
+/** Covers uploading, reading results and changing channel settings. */
+export const MANAGE_SCOPE = 'https://www.googleapis.com/auth/youtube';
+const SCOPES = [MANAGE_SCOPE];
 
 export interface Channel { id: string; title: string }
 interface SavedLogin { refreshToken: string; channel: Channel }
@@ -100,7 +102,7 @@ export async function login(): Promise<Channel> {
     });
     const granted = (token.scope ?? '').split(' ');
     if (!token.refresh_token || !SCOPES.every((s) => granted.includes(s))) {
-      throw new Error('Some permissions were not ticked. Sign in again and allow both YouTube permissions.');
+      throw new Error('The YouTube permission was not allowed. Sign in again and allow it.');
     }
     const channel = await fetchChannel(token.access_token);
     const saved: SavedLogin = { refreshToken: token.refresh_token, channel };
@@ -113,11 +115,11 @@ export async function login(): Promise<Channel> {
   }
 }
 
-export async function connect(): Promise<{ accessToken: string; channel: Channel }> {
+export async function connect(): Promise<{ accessToken: string; channel: Channel; scopes: string[] }> {
   if (!fs.existsSync(TOKEN_FILE)) throw new Error('Not signed in to YouTube yet. Run: npm run youtube login');
   const saved = JSON.parse(fs.readFileSync(TOKEN_FILE, 'utf8')) as SavedLogin;
   const token = await requestToken({ grant_type: 'refresh_token', refresh_token: saved.refreshToken });
-  return { accessToken: token.access_token, channel: saved.channel };
+  return { accessToken: token.access_token, channel: saved.channel, scopes: (token.scope ?? '').split(' ') };
 }
 
 // ---------- Video details ----------
@@ -137,13 +139,29 @@ export function fitTags(tags: string[]): string[] {
   return kept;
 }
 
+const TITLE_SUFFIX = ' | Dota 2 Lore';
+
+/** YouTube recognises Shorts by shape, so "#shorts" only wastes title space; "Dota 2 Lore" is what people search. */
+export function polishTitle(raw: string): string {
+  const title = plain(raw).replace(/\s*#\w+/g, '').trim();
+  return /dota/i.test(title) || title.length + TITLE_SUFFIX.length > 100 ? title : title + TITLE_SUFFIX;
+}
+
+function polishDescription(raw: string): string {
+  const lines = plain(raw).split('\n');
+  const isTagLine = (l: string) => /^\s*#\w+(\s+#\w+)*\s*$/.test(l);
+  const story = lines.filter((l) => !isTagLine(l)).join('\n').trim();
+  const hashtags = lines.filter(isTagLine).join(' ').trim();
+  return [story, 'A new Dota 2 hero story every day. Subscribe to hear the next one.', hashtags].filter(Boolean).join('\n\n').slice(0, 5000);
+}
+
 export function buildMetadata(script: VideoScript, visibility: Visibility) {
-  const title = plain(script.title);
+  const title = polishTitle(script.title);
   if (!title || title.length > 100) throw new Error('The title must have 1-100 characters. Edit script.json.');
   return {
     snippet: {
       title,
-      description: plain(script.description).slice(0, 5000),
+      description: polishDescription(script.description),
       tags: fitTags(script.tags),
       categoryId: '20', // Gaming
       defaultLanguage: 'en',

@@ -84,7 +84,7 @@ No scene may have more than ${WORDS.perScene} words. Never name the hero in the 
 IMAGES: for each scene, one vivid shot in 25-45 words: subject, action, framing (vary extreme close-up, wide, low angle, from behind, silhouette), setting, light. Palette: ${palette}. Each shot must be a different composition and must show what the narration says. Hint at horror through shadow and objects: no gore, organs, severed parts or visible corpses. No text in the picture. Do not describe the hero's looks; just call them "the hero" and set showsHero to true. Scenes without the hero: showsHero false and do not mention them. Before the name reveal, show the hero only from behind, in silhouette or as a detail. Use the hero in 3-5 scenes. Scene 1 and the last scene should share a similar setting and light, for the loop.
 
 Reply with JSON only:
-{"title": "under 70 characters, ends with #shorts", "description": "2-3 sentences, then a line of 3 hashtags", "tags": ["8-12 search tags"], "pinnedComment": "a question about this story's dilemma that people will argue about", "hookText": "2-4 words shown big on screen", "scenes": [{"narration": "...", "image": "...", "showsHero": false}]}`;
+{"title": "under 70 characters, no hashtags or emoji", "description": "2-3 sentences, then a line of 3 hashtags", "tags": ["8-12 search tags"], "pinnedComment": "a question about this story's dilemma that people will argue about", "hookText": "2-4 words shown big on screen", "scenes": [{"narration": "...", "image": "...", "showsHero": false}]}`;
 
   let feedback = '';
   for (let attempt = 1; attempt <= 4; attempt++) {

@@ -2,11 +2,12 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { VIDEOS_DIR } from './config';
-import { type Job, STATS_FILE, type Stats, listJobs, writeJson } from './jobs';
+import { type Job, STATS_FILE, type Stats, isTemporary, listJobs, writeJson } from './jobs';
 import { makeVideo, nextJob } from './make-video';
 import { connect, fetchStats } from './youtube';
 
-const PLAN = { perRun: 2, daysAhead: 7, maxWaiting: 4 };
+// Three videos fit the free daily image allowance (10,000 units) even when some scenes are redone.
+const PLAN = { perRun: 3, daysAhead: 10, maxWaiting: 8 };
 
 /** How many videos to make now: enough for a week, without piling up unreviewed ones. */
 export function videosNeeded(jobs: Job[], now = Date.now()): number {
@@ -92,10 +93,16 @@ async function main() {
       } catch (err) {
         errors.push(err instanceof Error ? err.message : String(err));
         console.error(`\n${errors.at(-1)}`);
+        if (isTemporary(errors.at(-1)!)) {
+          console.log('Stopped for now. The next run continues this video.');
+          break;
+        }
       }
     }
-    const waiting = listJobs().filter((j) => j.status === 'waiting').length;
-    const summary = `${waiting} video(s) waiting for you. Run: npm run review`;
+    const jobs = listJobs();
+    const waiting = jobs.filter((j) => j.status === 'waiting').length;
+    const scheduled = jobs.filter((j) => Date.parse(j.record.publishAt ?? '') > Date.now()).length;
+    const summary = `${scheduled} scheduled, ${waiting} waiting for you.${waiting ? ' Run: npm run review' : ''}`;
     console.log(`\n${summary}`);
     if (errors.length) process.exitCode = 1;
     await notify(errors.length ? `A video failed: ${errors[0].slice(0, 120)}\n${summary}` : summary);

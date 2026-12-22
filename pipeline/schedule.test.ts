@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { videosNeeded } from './daily';
 import { type Hero, findHero, orderHeroes } from './heroes';
-import { type Job, type JobStatus, channelMemory, listJobs } from './jobs';
+import { type Job, type JobStatus, channelMemory, isTemporary, listJobs } from './jobs';
 import { nextSlot } from './review';
 
 const HOUR = 3600_000;
@@ -21,16 +21,28 @@ test('slots fill one per day, skip taken days and never fall in the next hour', 
   assert.equal(nextSlot(['2026-12-22T16:30:00Z', '2026-12-24T16:30:00Z'], now), '2026-12-23T16:30:00.000Z');
 });
 
-test('daily run fills the week but never piles up unreviewed videos', () => {
+test('used-up allowances pause a video; real faults count against it', () => {
+  for (const m of [
+    'Image generation failed. 429: {"errors":[{"code":4006,"message":"you have used up your daily free allocation of 10,000 neurons"}]}',
+    "Claude failed (exit 1): You've hit your session limit",
+    'Claude failed (exit 1): Not logged in · Please run /login',
+    'ElevenLabs returned 401: {"detail":{"status":"quota_exceeded"}}',
+  ]) assert.ok(isTemporary(m), m);
+  for (const m of ['No script passed the checks after 4 attempts. Run again.', 'ffmpeg failed: Invalid data', 'Image generation failed. 400: bad prompt']) {
+    assert.ok(!isTemporary(m), m);
+  }
+});
+
+test('daily run fills the plan but never piles up unreviewed videos', () => {
   const future = new Date(now + 24 * HOUR).toISOString();
   const past = new Date(now - 24 * HOUR).toISOString();
   const many = (n: number, s: JobStatus, at?: string) => Array.from({ length: n }, () => job(s, at));
-  assert.equal(videosNeeded([], now), 2);
-  assert.equal(videosNeeded(many(3, 'waiting'), now), 1);
-  assert.equal(videosNeeded(many(4, 'waiting'), now), 0);
-  assert.equal(videosNeeded(many(6, 'uploaded', future), now), 1);
-  assert.equal(videosNeeded(many(7, 'uploaded', future), now), 0);
-  assert.equal(videosNeeded([...many(20, 'uploaded', past), ...many(9, 'rejected')], now), 2);
+  assert.equal(videosNeeded([], now), 3);
+  assert.equal(videosNeeded(many(7, 'waiting'), now), 1);
+  assert.equal(videosNeeded(many(8, 'waiting'), now), 0);
+  assert.equal(videosNeeded(many(9, 'uploaded', future), now), 1);
+  assert.equal(videosNeeded(many(10, 'uploaded', future), now), 0);
+  assert.equal(videosNeeded([...many(20, 'uploaded', past), ...many(9, 'rejected')], now), 3);
 });
 
 test('heroes: fewest videos first, then most played; names are matched loosely', () => {

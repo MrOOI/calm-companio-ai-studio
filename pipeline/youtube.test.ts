@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { parseVisibility } from './publish';
 import type { VideoScript } from './types';
-import { buildMetadata, fitTags, readRecord, uploadVideo } from './youtube';
+import { buildMetadata, fitTags, polishTitle, readRecord, uploadVideo } from './youtube';
 
 const script: VideoScript = {
   title: 'Why <Nothing> Rots #shorts', description: 'Lore.\n#Dota2', tags: ['Dota 2 lore', '#Pudge', 'Dota 2 lore'],
@@ -99,7 +99,13 @@ test('an expired unfinished upload stops instead of risking a second video', asy
 });
 
 test('details respect YouTube limits', () => {
-  assert.equal(metadata.snippet.title, 'Why Nothing Rots #shorts');
+  assert.equal(metadata.snippet.title, 'Why Nothing Rots | Dota 2 Lore');
+  assert.equal(
+    metadata.snippet.description,
+    'Lore.\n\nA new Dota 2 hero story every day. Subscribe to hear the next one.\n\n#Dota2'
+  );
+  assert.equal(polishTitle('The Dota Curse #shorts #dota2'), 'The Dota Curse');
+  assert.ok(polishTitle('x'.repeat(95)).length <= 100);
   assert.deepEqual(metadata.snippet.tags, ['Dota 2 lore', 'Pudge']);
   const many = fitTags(Array.from({ length: 60 }, (_, i) => `long tag number ${i}`));
   const counted = many.reduce((n, t) => n + t.length + 2, 0) + many.length - 1;

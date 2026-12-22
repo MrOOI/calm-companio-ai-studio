@@ -14,6 +14,10 @@ export const readJson = <T>(file: string) => JSON.parse(fs.readFileSync(file, 'u
 export const writeJson = (file: string, data: unknown) => fs.writeFileSync(file, JSON.stringify(data, null, 2));
 const readIfExists = <T>(file: string) => (fs.existsSync(file) ? readJson<T>(file) : null);
 
+/** A used-up allowance or an expired sign-in: the video is fine and can continue later. */
+export const isTemporary = (message: string) =>
+  /neurons|\b4006\b|\b429\b|quota_exceeded|(usage|session|weekly|rate|hour) limit|limit reached|hit your .*limit|auth login|not logged in|\/login|oauth|\b401\b|fetch failed/i.test(message);
+
 export const failures = (dir: string) => readIfExists<{ count: number }>(path.join(dir, 'error.json'))?.count ?? 0;
 
 function statusOf(dir: string, record: UploadRecord): JobStatus {

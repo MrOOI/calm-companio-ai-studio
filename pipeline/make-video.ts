@@ -4,7 +4,7 @@ import { LENGTH } from './config';
 import { buildProfile, fetchHeroes, fetchLore, findHero, hasEnoughLore, orderHeroes } from './heroes';
 import { chooseHook } from './hooks';
 import { makeImages, sceneImage } from './images';
-import { type Job, STATS_FILE, type Stats, channelMemory, createJob, failures, listJobs, readJson, writeJson } from './jobs';
+import { type Job, STATS_FILE, type Stats, channelMemory, createJob, failures, isTemporary, listJobs, readJson, writeJson } from './jobs';
 import { checkVideo, renderVideo } from './render';
 import { writeScript } from './script';
 import type { HeroProfile, Hook, VideoScript } from './types';
@@ -71,7 +71,7 @@ export async function makeVideo(job: Job): Promise<void> {
     if (report.problems.length) console.log(`\nPlease look at:\n- ${report.problems.join('\n- ')}`);
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    writeJson(at('error.json'), { count: failures(dir) + 1, message });
+    writeJson(at('error.json'), { count: failures(dir) + (isTemporary(message) ? 0 : 1), message });
     throw err;
   }
 }
